@@ -80,4 +80,3 @@ int main(int argc, char *argv[]) {
     for (int i = 1; i < argc; i++) ok &= traiter(argv[i]);
     return ok ? 0 : 1;
 }
-

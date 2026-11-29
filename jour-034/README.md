@@ -17,3 +17,15 @@ gcc -Wall -Wextra -o romains romains.c -lm
 ./romains
 ```
 
+## Exemple de sortie
+```
+1960         → MCMLX
+2026         → MMXXVI
+1894         → MDCCCXCIV
+3999         → MMMCMXCIX
+XIX          → 19
+MCMLX        → 1960
+mmxxvi       → 2026
+IIII : nombre romain invalide
+VX : nombre romain invalide
+```
