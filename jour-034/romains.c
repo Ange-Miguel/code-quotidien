@@ -54,3 +54,30 @@ static int vers_arabe(const char *r) {
     return verification[n] == '\0' ? total : -1;
 }
 
+static int traiter(const char *texte) {
+    char *fin;
+    long n = strtol(texte, &fin, 10);
+    char r[32];
+    if (*fin == '\0') {
+        if (n < 1 || n > 3999) { fprintf(stderr, "%s : hors de [1, 3999]\n", texte); return 0; }
+        vers_romain((int)n, r);
+        printf("%-12s → %s\n", texte, r);
+        return 1;
+    }
+    int a = vers_arabe(texte);
+    if (a < 0) { fprintf(stderr, "%s : nombre romain invalide\n", texte); return 0; }
+    printf("%-12s → %d\n", texte, a);
+    return 1;
+}
+
+int main(int argc, char *argv[]) {
+    if (argc == 1) {
+        const char *demo[] = {"1960", "2026", "1894", "3999", "XIX", "MCMLX", "mmxxvi", "IIII", "VX"};
+        for (int i = 0; i < 9; i++) traiter(demo[i]);
+        return 0;
+    }
+    int ok = 1;
+    for (int i = 1; i < argc; i++) ok &= traiter(argv[i]);
+    return ok ? 0 : 1;
+}
+
