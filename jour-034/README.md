@@ -8,3 +8,6 @@ Les chiffres romains apparaissent encore sur les horloges, les chapitres, les no
 ## La solution
 Arabe → romain : algorithme glouton avec la table des valeurs incluant les formes soustractives (CM, XC, IV…). Romain → arabe : on lit de gauche à droite ; si un symbole est plus petit que le suivant, on le soustrait. On valide en reconvertissant le résultat (aller-retour).
 
+## Ce qu'on apprend
+Les tableaux parallèles, l'algorithme glouton, la validation par aller-retour et la gestion des entrées malformées (« IIII », « VX »).
+
