@@ -5,3 +5,6 @@
 ## Le problème
 Les chiffres romains apparaissent encore sur les horloges, les chapitres, les noms de rois (Béhanzin régnait au XIXe siècle) et les événements (« IIIe édition »). Il faut savoir les lire et les écrire.
 
+## La solution
+Arabe → romain : algorithme glouton avec la table des valeurs incluant les formes soustractives (CM, XC, IV…). Romain → arabe : on lit de gauche à droite ; si un symbole est plus petit que le suivant, on le soustrait. On valide en reconvertissant le résultat (aller-retour).
+
