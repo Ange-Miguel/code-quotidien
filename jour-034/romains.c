@@ -36,3 +36,21 @@ static int valeur(char c) {
     }
 }
 
+/* Retourne la valeur, ou -1 si le nombre romain est mal formé. */
+static int vers_arabe(const char *r) {
+    int total = 0;
+    size_t n = strlen(r);
+    if (n == 0 || n > 15) return -1;
+    for (size_t i = 0; i < n; i++) {
+        int v = valeur(r[i]), suivant = i + 1 < n ? valeur(r[i + 1]) : 0;
+        if (!v || (i + 1 < n && !suivant)) return -1;
+        total += v < suivant ? -v : v;
+    }
+    char verification[32];
+    if (total < 1 || total > 3999) return -1;
+    vers_romain(total, verification);           /* forme canonique ? */
+    for (size_t i = 0; i < n; i++)
+        if (toupper((unsigned char)r[i]) != verification[i]) return -1;
+    return verification[n] == '\0' ? total : -1;
+}
+
