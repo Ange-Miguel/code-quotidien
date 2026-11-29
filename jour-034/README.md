@@ -11,3 +11,9 @@ Arabe → romain : algorithme glouton avec la table des valeurs incluant les for
 ## Ce qu'on apprend
 Les tableaux parallèles, l'algorithme glouton, la validation par aller-retour et la gestion des entrées malformées (« IIII », « VX »).
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o romains romains.c -lm
+./romains
+```
+
