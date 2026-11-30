@@ -66,3 +66,21 @@ TESTS = {21: "vingt et un", 71: "soixante et onze", 80: "quatre-vingts", 81: "qu
          91: "quatre-vingt-onze", 200: "deux cents", 280: "deux cent quatre-vingts",
          1000: "mille", 80000: "quatre-vingt mille", 2_000_000: "deux millions"}
 
+
+def main() -> int:
+    for n, attendu in TESTS.items():
+        assert en_lettres(n) == attendu, (n, en_lettres(n))
+    nombres = sys.argv[1:] or ["71", "180", "1960", "250000", "3750500", "1200000000"]
+    for texte in nombres:
+        try:
+            n = int(texte.replace(" ", ""))
+            print(f"{n:>15,} → {en_lettres(n)} francs CFA".replace(",", " "))
+        except ValueError as e:
+            print(f"Erreur pour {texte!r} : {e}", file=sys.stderr)
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
