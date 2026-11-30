@@ -44,7 +44,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 032 | [x] | Python | Statistiques d'une série : moyenne, médiane, écart-type |
 | 033 | [x] | Java | Recherche du maximum et du minimum dans une liste de prix |
 | 034 | [x] | C | Conversion de chiffres romains ↔ arabes |
-| 035 | [ ] | Python | Nombre en lettres en français (pour chèques et factures) |
+| 035 | [x] | Python | Nombre en lettres en français (pour chèques et factures) |
 | 036 | [ ] | Java | Détection des nombres premiers (crible d'Ératosthène) |
 | 037 | [ ] | C | PGCD et PPCM (partage équitable de lots) |
 | 038 | [ ] | Python | Suite de Fibonacci et croissance d'une population |

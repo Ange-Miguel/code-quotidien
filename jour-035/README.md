@@ -16,3 +16,12 @@ La décomposition récursive d'un problème, les cas particuliers d'une langue e
 python3 nombre_en_lettres.py
 ```
 
+## Exemple de sortie
+```
+             71 → soixante et onze francs CFA
+            180 → cent quatre-vingts francs CFA
+          1 960 → mille neuf cent soixante francs CFA
+        250 000 → deux cent cinquante mille francs CFA
+      3 750 500 → trois millions sept cent cinquante mille cinq cents francs CFA
+  1 200 000 000 → un milliard deux cents millions francs CFA
+```
