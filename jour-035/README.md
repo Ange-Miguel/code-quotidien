@@ -8,3 +8,6 @@ Sur un chèque, une facture ou un contrat, le montant doit être écrit en toute
 ## La solution
 On découpe le nombre en tranches de trois chiffres (unités, milliers, millions, milliards). Chaque tranche est écrite par une fonction dédiée qui applique les règles d'accord : « quatre-vingts » et « deux cents » prennent un s seulement en fin de nombre, « mille » est invariable, « million » et « milliard » prennent un s au pluriel. Orthographe traditionnelle.
 
+## Ce qu'on apprend
+La décomposition récursive d'un problème, les cas particuliers d'une langue et les tests par exemples connus.
+
