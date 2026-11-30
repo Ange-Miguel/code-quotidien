@@ -32,3 +32,32 @@ def moins_de_cent(n: int, final: bool) -> str:
         return f"{base} et {UNITES[u]}"
     return f"{base}-{UNITES[u]}"
 
+
+def moins_de_mille(n: int, final: bool) -> str:
+    c, reste = divmod(n, 100)
+    if c == 0:
+        return moins_de_cent(reste, final)
+    centaine = "cent" if c == 1 else f"{UNITES[c]} cent"
+    if reste == 0:
+        return centaine + ("s" if c > 1 and final else "")
+    return f"{centaine} {moins_de_cent(reste, final)}"
+
+
+def en_lettres(n: int) -> str:
+    if n == 0:
+        return "zéro"
+    if not 0 < n < 10 ** 12:
+        raise ValueError("nombre entre 0 et 999 999 999 999")
+    morceaux = []
+    for valeur, nom in ((10 ** 9, "milliard"), (10 ** 6, "million"), (1000, "mille")):
+        q, n = divmod(n, valeur)
+        if q == 0:
+            continue
+        if nom == "mille":
+            morceaux.append("mille" if q == 1 else f"{moins_de_mille(q, False)} mille")
+        else:
+            morceaux.append(f"{moins_de_mille(q, True)} {nom}{'s' if q > 1 else ''}")
+    if n:
+        morceaux.append(moins_de_mille(n, True))
+    return " ".join(morceaux)
+
