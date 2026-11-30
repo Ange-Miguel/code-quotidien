@@ -11,3 +11,8 @@ On découpe le nombre en tranches de trois chiffres (unités, milliers, millions
 ## Ce qu'on apprend
 La décomposition récursive d'un problème, les cas particuliers d'une langue et les tests par exemples connus.
 
+## Lancer
+```bash
+python3 nombre_en_lettres.py
+```
+
