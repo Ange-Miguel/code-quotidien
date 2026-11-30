@@ -61,3 +61,8 @@ def en_lettres(n: int) -> str:
         morceaux.append(moins_de_mille(n, True))
     return " ".join(morceaux)
 
+
+TESTS = {21: "vingt et un", 71: "soixante et onze", 80: "quatre-vingts", 81: "quatre-vingt-un",
+         91: "quatre-vingt-onze", 200: "deux cents", 280: "deux cent quatre-vingts",
+         1000: "mille", 80000: "quatre-vingt mille", 2_000_000: "deux millions"}
+
