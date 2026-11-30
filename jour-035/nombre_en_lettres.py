@@ -18,3 +18,17 @@ UNITES = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit
 DIZAINES = ["", "", "vingt", "trente", "quarante", "cinquante", "soixante", "soixante", "quatre-vingt",
             "quatre-vingt"]
 
+
+def moins_de_cent(n: int, final: bool) -> str:
+    if n < 20:
+        return UNITES[n]
+    d, u = divmod(n, 10)
+    if d in (7, 9):                       # soixante-dix…, quatre-vingt-dix…
+        u += 10
+    base = DIZAINES[d]
+    if u == 0:
+        return base + ("s" if d == 8 and final else "")
+    if u in (1, 11) and d != 8 and d != 9:
+        return f"{base} et {UNITES[u]}"
+    return f"{base}-{UNITES[u]}"
+
