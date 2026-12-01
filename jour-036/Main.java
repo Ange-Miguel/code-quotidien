@@ -13,3 +13,14 @@
 import java.util.BitSet;
 import java.util.Locale;
 
+public class Main {
+    static BitSet crible(int n) {
+        BitSet compose = new BitSet(n + 1);
+        compose.set(0);
+        compose.set(1);
+        for (long i = 2; i * i <= n; i++)
+            if (!compose.get((int) i))
+                for (long j = i * i; j <= n; j += i) compose.set((int) j);
+        return compose;
+    }
+
