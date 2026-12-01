@@ -66,4 +66,3 @@ public class Main {
             System.out.printf("%,d : %s%n", x, estPremier(x) ? "premier" : "composé");
     }
 }
-
