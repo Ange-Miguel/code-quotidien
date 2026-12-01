@@ -11,3 +11,9 @@ Le crible d'Ératosthène marque comme composés tous les multiples de chaque no
 ## Ce qu'on apprend
 Les tableaux de booléens, la complexité O(n log log n), BitSet, la mesure du temps d'exécution et l'optimisation par la racine.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
