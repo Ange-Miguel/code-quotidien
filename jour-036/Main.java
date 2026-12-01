@@ -54,3 +54,8 @@ public class Main {
         System.out.printf("Crible jusqu'à %,d : %,d nombres premiers en %.1f ms%n", n, nb, (t1 - t0) / 1e6);
         if (nb != 78_498) throw new IllegalStateException("résultat inattendu");
 
+        int compteur = 0;
+        for (int i = 2; i <= n; i++) if (estPremier(i)) compteur++;
+        long t2 = System.nanoTime();
+        System.out.printf("Test un par un : %,d premiers en %.1f ms%n", compteur, (t2 - t1) / 1e6);
+
