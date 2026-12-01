@@ -32,3 +32,25 @@ public class Main {
         return true;
     }
 
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        if (args.length > 0) {
+            for (String a : args) {
+                try {
+                    long n = Long.parseLong(a);
+                    System.out.printf("%,d est %s%n", n, estPremier(n) ? "premier" : "composé");
+                } catch (NumberFormatException e) {
+                    System.err.println("Nombre invalide : " + a);
+                    System.exit(1);
+                }
+            }
+            return;
+        }
+        int n = 1_000_000;
+        long t0 = System.nanoTime();
+        BitSet compose = crible(n);
+        long t1 = System.nanoTime();
+        int nb = n + 1 - compose.cardinality();
+        System.out.printf("Crible jusqu'à %,d : %,d nombres premiers en %.1f ms%n", n, nb, (t1 - t0) / 1e6);
+        if (nb != 78_498) throw new IllegalStateException("résultat inattendu");
+
