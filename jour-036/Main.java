@@ -59,3 +59,11 @@ public class Main {
         long t2 = System.nanoTime();
         System.out.printf("Test un par un : %,d premiers en %.1f ms%n", compteur, (t2 - t1) / 1e6);
 
+        System.out.print("Les 20 premiers : ");
+        for (int i = 2, vus = 0; vus < 20; i++) if (!compose.get(i)) { System.out.print(i + " "); vus++; }
+        System.out.println();
+        for (long x : new long[]{97, 1_000_003, 2_147_483_647L, 600_851_475_143L})
+            System.out.printf("%,d : %s%n", x, estPremier(x) ? "premier" : "composé");
+    }
+}
+
