@@ -1,18 +1,25 @@
 name: Publication quotidienne
 
+# Publication chaque jour à 08:50:00 précises, heure du Bénin (07:50 UTC),
+# entièrement depuis GitHub, sans service extérieur.
+#
+# Les crons GitHub partent avec un retard imprévisible (souvent plusieurs heures).
+# Le workflow se réveille donc toutes les heures ; le premier réveil qui tombe dans
+# les 5 h 30 avant 08:50 attend jusqu'à l'heure exacte puis publie. Les autres
+# réveils voient que le jour est publié (ou trop lointain) et s'arrêtent en
+# quelques secondes. Si tous les réveils arrivaient après 08:50, le premier publie
+# aussitôt (rattrapage), toujours une seule fois par jour.
+#
+# Les commits sont datés à l'heure du Bénin (+0100) : la case de la grille des
+# contributions correspond toujours au bon jour.
+
 on:
   schedule:
-    # Publication principale : 08:50 au Bénin (07:50 UTC), déclenchée par une tâche
-    # externe (workflow_dispatch). Les créneaux ci-dessous sont des filets de sécurité
-    # en cas d'échec (09:15, 10:15 et 12:15 au Bénin). Le script ne publie qu'un jour
-    # par date : pas de doublon.
-    - cron: "15 8 * * *"
-    - cron: "15 9 * * *"
-    - cron: "15 11 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       forcer:
-        description: "Publier même si un jour a déjà été publié aujourd'hui"
+        description: "Publier tout de suite, même si un jour a déjà été publié aujourd'hui"
         type: boolean
         default: false
 
@@ -23,9 +30,14 @@ concurrency:
   group: publication-quotidienne
   cancel-in-progress: false
 
+env:
+  TZ: Africa/Porto-Novo
+  HEURE_PUBLICATION: "08:50"
+
 jobs:
   publier:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -33,16 +45,25 @@ jobs:
           ref: main
           fetch-depth: 60
 
+      - name: Attendre l'heure de publication
+        id: attente
+        env:
+          FORCER: ${{ inputs.forcer || 'false' }}
+        run: python3 .github/scripts/attendre_heure.py
+
       - name: Récupérer la réserve de programmes
+        if: steps.attente.outputs.publier == 'true'
         run: git fetch --depth=1 origin reserve
 
       - name: Configurer l'auteur des commits
+        if: steps.attente.outputs.publier == 'true'
         run: |
           git config user.name "AKPANON Ange-Miguel"
           git config user.email "angemiguelosbelakpanon@gmail.com"
 
       - name: Publier le jour suivant (12 commits progressifs)
         id: publication
+        if: steps.attente.outputs.publier == 'true'
         env:
           FORCER: ${{ inputs.forcer || 'false' }}
           NB_COMMITS: "12"
@@ -50,4 +71,4 @@ jobs:
 
       - name: Push
         if: steps.publication.outputs.jour != ''
-        run: git push origin main
+        run: git push origin HEAD:main
