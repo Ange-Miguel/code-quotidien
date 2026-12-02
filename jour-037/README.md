@@ -11,3 +11,9 @@ Le premier problème est un PGCD (algorithme d'Euclide : pgcd(a, b) = pgcd(b, a 
 ## Ce qu'on apprend
 L'algorithme d'Euclide (récursif et itératif), le lien entre PGCD et PPCM, et le risque de dépassement de capacité des entiers.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o pgcd_ppcm pgcd_ppcm.c -lm
+./pgcd_ppcm
+```
+
