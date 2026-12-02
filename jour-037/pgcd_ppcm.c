@@ -38,3 +38,9 @@ static long long ppcm(long long a, long long b) {
     return a / pgcd(a, b) * b;   /* diviser d'abord limite le dépassement */
 }
 
+static void lots(long long a, const char *objet_a, long long b, const char *objet_b) {
+    long long g = pgcd_etapes(a, b);
+    printf("  %lld %s et %lld %s → %lld lots de %lld %s + %lld %s\n\n",
+           a, objet_a, b, objet_b, g, a / g, objet_a, b / g, objet_b);
+}
+
