@@ -73,4 +73,3 @@ int main(int argc, char *argv[]) {
     printf("PGCD = %lld | PPCM = %lld\n", g, m);
     return 0;
 }
-
