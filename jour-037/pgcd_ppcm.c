@@ -34,3 +34,7 @@ static long long pgcd_etapes(long long a, long long b) {
     return a;
 }
 
+static long long ppcm(long long a, long long b) {
+    return a / pgcd(a, b) * b;   /* diviser d'abord limite le dépassement */
+}
+
