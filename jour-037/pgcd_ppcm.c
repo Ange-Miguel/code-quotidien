@@ -22,3 +22,15 @@ static long long pgcd(long long a, long long b) {
     return a;
 }
 
+static long long pgcd_etapes(long long a, long long b) {
+    printf("  Euclide : ");
+    while (b) {
+        printf("pgcd(%lld, %lld) → ", a, b);
+        long long r = a % b;
+        a = b;
+        b = r;
+    }
+    printf("%lld\n", a);
+    return a;
+}
+
