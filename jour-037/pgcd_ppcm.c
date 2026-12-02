@@ -13,3 +13,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static long long pgcd(long long a, long long b) {
+    while (b) {
+        long long r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
