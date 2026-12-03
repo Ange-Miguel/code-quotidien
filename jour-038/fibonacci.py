@@ -58,3 +58,28 @@ def elevage(couples: int, mois: int, mortalite: float) -> None:
         if m % 3 == 0:
             print(f"   mois {m:2d} : {jeunes + adultes:6d} couples")
 
+
+def main() -> int:
+    if len(sys.argv) == 2:
+        try:
+            n = int(sys.argv[1])
+            if not 0 <= n <= 10000:
+                raise ValueError
+        except ValueError:
+            print("Usage : python3 fibonacci.py <n entre 0 et 10000>", file=sys.stderr)
+            return 1
+        print(f"F({n}) = {fib_iter(n)}")
+        return 0
+    for n in (10, 20, 25):
+        comparer(n)
+    print("\nRapport F(n+1)/F(n) → nombre d'or φ ≈ 1,6180339887")
+    for n in (5, 10, 20, 40):
+        print(f"   n = {n:2d} : {fib_iter(n + 1) / fib_iter(n):.10f}")
+    elevage(1, 24, 0.0)
+    elevage(1, 24, 0.05)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
