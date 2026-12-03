@@ -16,3 +16,14 @@ from functools import lru_cache
 
 appels = 0
 
+
+def fib_naif(n: int) -> int:
+    global appels
+    appels += 1
+    return n if n < 2 else fib_naif(n - 1) + fib_naif(n - 2)
+
+
+@lru_cache(maxsize=None)
+def fib_memo(n: int) -> int:
+    return n if n < 2 else fib_memo(n - 1) + fib_memo(n - 2)
+
