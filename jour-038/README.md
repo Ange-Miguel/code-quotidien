@@ -11,3 +11,8 @@ On compare trois façons de calculer F(n) : récursive naïve (exponentielle), r
 ## Ce qu'on apprend
 La récursivité, la mémoïsation (functools.lru_cache), la complexité exponentielle contre linéaire et la convergence d'une suite.
 
+## Lancer
+```bash
+python3 fibonacci.py
+```
+
