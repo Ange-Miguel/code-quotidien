@@ -47,7 +47,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 035 | [x] | Python | Nombre en lettres en français (pour chèques et factures) |
 | 036 | [x] | Java | Détection des nombres premiers (crible d'Ératosthène) |
 | 037 | [x] | C | PGCD et PPCM (partage équitable de lots) |
-| 038 | [ ] | Python | Suite de Fibonacci et croissance d'une population |
+| 038 | [x] | Python | Suite de Fibonacci et croissance d'une population |
 | 039 | [ ] | Java | Calcul de factorielle et nombre de combinaisons possibles |
 | 040 | [ ] | C | Simulateur de lancer de dés et statistiques |
 | 041 | [ ] | Python | Pierre-feuille-ciseaux contre l'ordinateur |
