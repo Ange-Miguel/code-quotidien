@@ -27,3 +27,10 @@ def fib_naif(n: int) -> int:
 def fib_memo(n: int) -> int:
     return n if n < 2 else fib_memo(n - 1) + fib_memo(n - 2)
 
+
+def fib_iter(n: int) -> int:
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
