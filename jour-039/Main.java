@@ -29,3 +29,9 @@ public class Main {
         return r;
     }
 
+    static BigInteger arrangements(int n, int k) {
+        BigInteger r = BigInteger.ONE;
+        for (int i = 0; i < k; i++) r = r.multiply(BigInteger.valueOf(n - i));
+        return r;
+    }
+
