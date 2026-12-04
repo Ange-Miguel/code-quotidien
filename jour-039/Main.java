@@ -46,3 +46,31 @@ public class Main {
         }
     }
 
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        if (args.length == 2) {
+            try {
+                int n = Integer.parseInt(args[0]), k = Integer.parseInt(args[1]);
+                if (n < 0 || n > 5000 || k < 0 || k > n) throw new NumberFormatException();
+                System.out.printf("C(%d, %d) = %s%nA(%d, %d) = %s%n", n, k, combinaisons(n, k), n, k, arrangements(n, k));
+                return;
+            } catch (NumberFormatException e) {
+                System.err.println("Usage : java Main <n> <k> avec 0 ≤ k ≤ n ≤ 5000");
+                System.exit(1);
+            }
+        }
+        if (args.length != 0) {
+            System.err.println("Usage : java Main <n> <k>");
+            System.exit(1);
+        }
+        for (int n : new int[]{5, 10, 20, 25}) System.out.printf("%d! = %s%n", n, factorielle(n));
+        System.out.printf("Le type long déborde à %d!%n%n", premierDebordementLong());
+        System.out.printf("Loto 5 numéros sur 90 : %,d combinaisons%n", combinaisons(90, 5));
+        System.out.printf("Ranger 8 produits sur une étagère : %,d ordres%n", factorielle(8));
+        System.out.printf("Président, secrétaire, trésorier parmi 12 : %,d bureaux%n", arrangements(12, 3));
+        System.out.printf("Équipe de 3 sans rôle parmi 12 : %,d équipes%n", combinaisons(12, 3));
+        if (!combinaisons(52, 5).equals(factorielle(52).divide(factorielle(5).multiply(factorielle(47)))))
+            throw new IllegalStateException("erreur de calcul");
+    }
+}
+
