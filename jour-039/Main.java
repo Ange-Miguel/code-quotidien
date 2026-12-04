@@ -73,4 +73,3 @@ public class Main {
             throw new IllegalStateException("erreur de calcul");
     }
 }
-
