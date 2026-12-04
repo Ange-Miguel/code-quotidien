@@ -2,3 +2,6 @@
 
 **Langue :** Java
 
+## Le problème
+Combien de façons de choisir 5 numéros sur 90 au loto ? De ranger 8 produits sur une étagère ? De former un bureau de 3 personnes parmi 12 ? Ces nombres explosent vite et dépassent la capacité des types int et long.
+
