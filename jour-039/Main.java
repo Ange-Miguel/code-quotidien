@@ -20,3 +20,12 @@ public class Main {
         return r;
     }
 
+    static BigInteger combinaisons(int n, int k) {
+        if (k < 0 || k > n) return BigInteger.ZERO;
+        k = Math.min(k, n - k);
+        BigInteger r = BigInteger.ONE;
+        for (int i = 1; i <= k; i++)  // r reste entier à chaque étape
+            r = r.multiply(BigInteger.valueOf(n - k + i)).divide(BigInteger.valueOf(i));
+        return r;
+    }
+
