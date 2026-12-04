@@ -8,3 +8,6 @@ Combien de façons de choisir 5 numéros sur 90 au loto ? De ranger 8 produits s
 ## La solution
 Factorielle avec BigInteger (précision illimitée), arrangements A(n, k) = n!/(n−k)! et combinaisons C(n, k) calculées sans grande factorielle, en multipliant et divisant pas à pas. On montre où « long » déborde.
 
+## Ce qu'on apprend
+BigInteger, le dépassement de capacité, Math.multiplyExact et le dénombrement (permutations, arrangements, combinaisons).
+
