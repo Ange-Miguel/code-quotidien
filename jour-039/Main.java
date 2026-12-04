@@ -13,3 +13,10 @@
 import java.math.BigInteger;
 import java.util.Locale;
 
+public class Main {
+    static BigInteger factorielle(int n) {
+        BigInteger r = BigInteger.ONE;
+        for (int i = 2; i <= n; i++) r = r.multiply(BigInteger.valueOf(i));
+        return r;
+    }
+
