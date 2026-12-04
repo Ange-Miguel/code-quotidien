@@ -35,3 +35,14 @@ public class Main {
         return r;
     }
 
+    static int premierDebordementLong() {
+        long f = 1;
+        for (int i = 2; ; i++) {
+            try {
+                f = Math.multiplyExact(f, i);
+            } catch (ArithmeticException e) {
+                return i;
+            }
+        }
+    }
+
