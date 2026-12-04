@@ -11,3 +11,9 @@ Factorielle avec BigInteger (précision illimitée), arrangements A(n, k) = n!/(
 ## Ce qu'on apprend
 BigInteger, le dépassement de capacité, Math.multiplyExact et le dénombrement (permutations, arrangements, combinaisons).
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
