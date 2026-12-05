@@ -67,4 +67,3 @@ int main(int argc, char *argv[]) {
     simuler(1000000);
     return 0;
 }
-
