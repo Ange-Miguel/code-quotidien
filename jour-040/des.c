@@ -24,3 +24,10 @@ static uint32_t xorshift32(void) {
     return etat;
 }
 
+/* Dé équilibré : rejet pour éviter le biais du modulo. */
+static int de6(void) {
+    uint32_t x;
+    do { x = xorshift32(); } while (x >= 4294967292u);  /* 4294967292 est multiple de 6 */
+    return (int)(x % 6) + 1;
+}
+
