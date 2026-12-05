@@ -31,3 +31,22 @@ static int de6(void) {
     return (int)(x % 6) + 1;
 }
 
+static void simuler(long lancers) {
+    long compte[13] = {0};
+    for (long i = 0; i < lancers; i++) compte[de6() + de6()]++;
+    double khi2 = 0;
+    printf("%ld lancers de deux dés\n", lancers);
+    printf("Somme  Observé   Théorie  Histogramme\n");
+    for (int s = 2; s <= 12; s++) {
+        double p = (6 - abs(s - 7)) / 36.0, attendu = p * lancers;
+        double obs = (double)compte[s] / lancers;
+        khi2 += (compte[s] - attendu) * (compte[s] - attendu) / attendu;
+        printf("%5d  %6.2f %%  %6.2f %%  ", s, 100 * obs, 100 * p);
+        for (int k = 0; k < (int)(obs * 300); k++) putchar('#');
+        putchar('\n');
+    }
+    /* 10 degrés de liberté : seuil à 5 % = 18,31 */
+    printf("Khi-deux = %.2f → %s\n\n", khi2,
+           khi2 < 18.31 ? "conforme à la théorie (dés équilibrés)" : "écart suspect !");
+}
+
