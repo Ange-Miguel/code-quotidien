@@ -15,3 +15,5 @@
 #include <stdlib.h>
 #include <stdint.h>
 
+static uint32_t etat = 2463534242u;
+
