@@ -17,3 +17,10 @@
 
 static uint32_t etat = 2463534242u;
 
+static uint32_t xorshift32(void) {
+    etat ^= etat << 13;
+    etat ^= etat >> 17;
+    etat ^= etat << 5;
+    return etat;
+}
+
