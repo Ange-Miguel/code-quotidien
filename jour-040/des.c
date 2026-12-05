@@ -50,3 +50,21 @@ static void simuler(long lancers) {
            khi2 < 18.31 ? "conforme à la théorie (dés équilibrés)" : "écart suspect !");
 }
 
+int main(int argc, char *argv[]) {
+    long lancers = 0;
+    if (argc >= 2) {
+        char *fin;
+        lancers = strtol(argv[1], &fin, 10);
+        if (*fin || lancers < 10 || lancers > 100000000) {
+            fprintf(stderr, "Usage : %s [nombre de lancers 10..100000000] [graine]\n", argv[0]);
+            return 1;
+        }
+        if (argc >= 3) etat = (uint32_t)strtoul(argv[2], NULL, 10) | 1u;
+        simuler(lancers);
+        return 0;
+    }
+    simuler(100);
+    simuler(1000000);
+    return 0;
+}
+
