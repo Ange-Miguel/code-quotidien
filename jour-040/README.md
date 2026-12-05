@@ -11,3 +11,9 @@ Un générateur pseudo-aléatoire xorshift32 (rapide, reproductible avec une gra
 ## Ce qu'on apprend
 Les générateurs pseudo-aléatoires, la loi des grands nombres, les tableaux de compteurs et le test du khi-deux.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o des des.c -lm
+./des
+```
+
