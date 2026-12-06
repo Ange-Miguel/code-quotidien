@@ -56,3 +56,34 @@ def partie(nom: str, strategie, manches: int, rng: random.Random) -> None:
         dernier = coup
     print(f"{nom:28} → ordinateur {score[1]} | joueur {score[-1]} | égalités {score[0]}")
 
+
+def main() -> int:
+    if sys.argv[1:] == ["--jouer"]:
+        ordi, rng = Ordinateur(random.Random()), None
+        print("Tapez pierre, feuille ou ciseaux (q pour quitter).")
+        while (coup := input("> ").strip().lower()) != "q":
+            if coup not in COUPS:
+                print("Coup inconnu.")
+                continue
+            machine = ordi.jouer()
+            r = resultat(coup, machine)
+            print(f"Ordinateur : {machine} → {['Égalité', 'Gagné !', 'Perdu'][r]}")
+            ordi.apprendre(coup)
+        return 0
+    if len(sys.argv) > 1:
+        print("Usage : python3 pierre_feuille_ciseaux.py [--jouer]", file=sys.stderr)
+        return 1
+    rng = random.Random(41)
+    habitude = lambda dernier: dernier if rng.random() < 0.7 else rng.choice(COUPS)
+    cycle = lambda dernier: BAT[dernier]
+    hasard = lambda dernier: rng.choice(COUPS)
+    print("200 manches contre trois types de joueurs :")
+    partie("Joueur qui répète son coup", habitude, 200, rng)
+    partie("Joueur qui tourne en cycle", cycle, 200, rng)
+    partie("Joueur vraiment aléatoire", hasard, 200, rng)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
