@@ -1,2 +1,19 @@
 """Jour 041 — Pierre-feuille-ciseaux contre l'ordinateur
 
+Problème : un jeu simple, mais un bon terrain pour une première « IA » : un
+humain ne joue jamais vraiment au hasard, il a des habitudes qu'on peut
+exploiter.
+Solution : l'ordinateur mémorise ce que le joueur a joué après chacun de ses
+coups précédents (chaîne de Markov d'ordre 1). Il prédit le coup le plus
+probable et joue ce qui le bat. En démo, il affronte un joueur simulé qui a
+une habitude (il répète souvent son coup) puis un joueur vraiment aléatoire.
+On apprend : les dictionnaires imbriqués, Counter, une prédiction statistique
+simple et l'importance du vrai hasard face à un adversaire qui apprend.
+"""
+import random
+import sys
+from collections import Counter, defaultdict
+
+COUPS = ["pierre", "feuille", "ciseaux"]
+BAT = {"pierre": "feuille", "feuille": "ciseaux", "ciseaux": "pierre"}  # BAT[x] bat x
+
