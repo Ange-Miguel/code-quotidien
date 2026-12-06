@@ -36,3 +36,23 @@ class Ordinateur:
             self.transitions[self.precedent][coup_joueur] += 1
         self.precedent = coup_joueur
 
+
+def resultat(a: str, b: str) -> int:
+    """1 si a gagne, -1 si b gagne, 0 si égalité."""
+    if a == b:
+        return 0
+    return 1 if BAT[b] == a else -1
+
+
+def partie(nom: str, strategie, manches: int, rng: random.Random) -> None:
+    ordi = Ordinateur(rng)
+    score = Counter()
+    dernier = rng.choice(COUPS)
+    for _ in range(manches):
+        coup = strategie(dernier)
+        machine = ordi.jouer()
+        score[resultat(machine, coup)] += 1
+        ordi.apprendre(coup)
+        dernier = coup
+    print(f"{nom:28} → ordinateur {score[1]} | joueur {score[-1]} | égalités {score[0]}")
+
