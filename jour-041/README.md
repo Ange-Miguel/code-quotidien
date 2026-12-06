@@ -11,3 +11,8 @@ L'ordinateur mémorise ce que le joueur a joué après chacun de ses coups préc
 ## Ce qu'on apprend
 Les dictionnaires imbriqués, Counter, une prédiction statistique simple et l'importance du vrai hasard face à un adversaire qui apprend.
 
+## Lancer
+```bash
+python3 pierre_feuille_ciseaux.py
+```
+
