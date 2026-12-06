@@ -17,3 +17,17 @@ from collections import Counter, defaultdict
 COUPS = ["pierre", "feuille", "ciseaux"]
 BAT = {"pierre": "feuille", "feuille": "ciseaux", "ciseaux": "pierre"}  # BAT[x] bat x
 
+
+class Ordinateur:
+    def __init__(self, rng: random.Random):
+        self.rng = rng
+        self.transitions = defaultdict(Counter)
+        self.precedent = None
+
+    def jouer(self) -> str:
+        historique = self.transitions.get(self.precedent)
+        if not historique:
+            return self.rng.choice(COUPS)
+        prevu = historique.most_common(1)[0][0]
+        return BAT[prevu]
+
