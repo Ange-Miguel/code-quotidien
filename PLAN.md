@@ -50,7 +50,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 038 | [x] | Python | Suite de Fibonacci et croissance d'une population |
 | 039 | [x] | Java | Calcul de factorielle et nombre de combinaisons possibles |
 | 040 | [x] | C | Simulateur de lancer de dés et statistiques |
-| 041 | [ ] | Python | Pierre-feuille-ciseaux contre l'ordinateur |
+| 041 | [x] | Python | Pierre-feuille-ciseaux contre l'ordinateur |
 | 042 | [ ] | Java | Calculatrice en ligne de commande (4 opérations + priorités simples) |
 | 043 | [ ] | C | Conversion d'unités de longueur, masse et volume |
 | 044 | [ ] | Python | Calcul de surface et de peinture nécessaire pour une pièce |

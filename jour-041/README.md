@@ -16,3 +16,10 @@ Les dictionnaires imbriqués, Counter, une prédiction statistique simple et l'i
 python3 pierre_feuille_ciseaux.py
 ```
 
+## Exemple de sortie
+```
+200 manches contre trois types de joueurs :
+Joueur qui répète son coup   → ordinateur 154 | joueur 23 | égalités 23
+Joueur qui tourne en cycle   → ordinateur 197 | joueur 0 | égalités 3
+Joueur vraiment aléatoire    → ordinateur 70 | joueur 69 | égalités 61
+```
