@@ -5,3 +5,6 @@
 ## Le problème
 Un jeu simple, mais un bon terrain pour une première « IA » : un humain ne joue jamais vraiment au hasard, il a des habitudes qu'on peut exploiter.
 
+## La solution
+L'ordinateur mémorise ce que le joueur a joué après chacun de ses coups précédents (chaîne de Markov d'ordre 1). Il prédit le coup le plus probable et joue ce qui le bat. En démo, il affronte un joueur simulé qui a une habitude (il répète souvent son coup) puis un joueur vraiment aléatoire.
+
