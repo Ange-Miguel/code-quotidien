@@ -31,3 +31,8 @@ class Ordinateur:
         prevu = historique.most_common(1)[0][0]
         return BAT[prevu]
 
+    def apprendre(self, coup_joueur: str) -> None:
+        if self.precedent is not None:
+            self.transitions[self.precedent][coup_joueur] += 1
+        self.precedent = coup_joueur
+
