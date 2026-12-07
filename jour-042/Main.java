@@ -19,3 +19,14 @@ public class Main {
 
     Main(String texte) { this.texte = texte.replace(" ", ""); }
 
+    static double evaluer(String expression) {
+        Main p = new Main(expression);
+        double v = p.expression();
+        if (p.pos != p.texte.length()) throw p.erreur("caractère inattendu");
+        return v;
+    }
+
+    private IllegalArgumentException erreur(String message) {
+        return new IllegalArgumentException(message + " à la position " + (pos + 1) + " : " + texte);
+    }
+
