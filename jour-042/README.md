@@ -17,3 +17,14 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+2 + 3 * 4                = 14
+(2 + 3) * 4              = 20
+10 / 4 - 1.5             = 1
+-(3 - 8) * 2             = 10
+17 % 5                   = 2
+2 * (3 + (4 - 1)) / 3    = 4
+5 / (2 - 2)              → erreur : division par zéro à la position 8 : 5/(2-2)
+3 + * 2                  → erreur : nombre attendu à la position 3 : 3+*2
+```

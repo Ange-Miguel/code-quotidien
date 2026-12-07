@@ -84,4 +84,3 @@ public class Main {
         if (erreur && args.length > 0) System.exit(1);
     }
 }
-
