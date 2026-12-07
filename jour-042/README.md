@@ -8,3 +8,6 @@
 ## La solution
 Un analyseur à descente récursive. La grammaire a trois niveaux : expression = terme (+|- terme)* ; terme = facteur (*|/|% facteur)* ; facteur = nombre | -facteur | ( expression ). Chaque niveau est une méthode, ce qui encode naturellement la priorité.
 
+## Ce qu'on apprend
+L'analyse syntaxique, la récursivité mutuelle, la gestion d'erreurs précises (position de l'erreur) et la division par zéro.
+
