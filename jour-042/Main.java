@@ -32,3 +32,23 @@ public class Main {
 
     private char courant() { return pos < texte.length() ? texte.charAt(pos) : '\0'; }
 
+    private double expression() {
+        double v = terme();
+        while (courant() == '+' || courant() == '-') {
+            char op = texte.charAt(pos++);
+            v = op == '+' ? v + terme() : v - terme();
+        }
+        return v;
+    }
+
+    private double terme() {
+        double v = facteur();
+        while (courant() == '*' || courant() == '/' || courant() == '%') {
+            char op = texte.charAt(pos++);
+            double d = facteur();
+            if (op != '*' && d == 0) throw erreur("division par zéro");
+            v = op == '*' ? v * d : op == '/' ? v / d : v % d;
+        }
+        return v;
+    }
+
