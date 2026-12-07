@@ -13,3 +13,9 @@
  */
 import java.util.Locale;
 
+public class Main {
+    private final String texte;
+    private int pos = 0;
+
+    Main(String texte) { this.texte = texte.replace(" ", ""); }
+
