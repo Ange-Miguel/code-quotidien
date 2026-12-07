@@ -1,0 +1,15 @@
+/*
+ * Jour 042 — Calculatrice en ligne de commande (opérations et priorités)
+ *
+ * Problème : évaluer une expression comme « 2 + 3 * (4 - 1) / 2 » en respectant
+ * la priorité des opérateurs et les parenthèses, comme le fait une vraie
+ * calculatrice.
+ * Solution : un analyseur à descente récursive. La grammaire a trois niveaux :
+ * expression = terme (+|- terme)* ; terme = facteur (*|/|% facteur)* ;
+ * facteur = nombre | -facteur | ( expression ). Chaque niveau est une méthode,
+ * ce qui encode naturellement la priorité.
+ * On apprend : l'analyse syntaxique, la récursivité mutuelle, la gestion
+ * d'erreurs précises (position de l'erreur) et la division par zéro.
+ */
+import java.util.Locale;
+
