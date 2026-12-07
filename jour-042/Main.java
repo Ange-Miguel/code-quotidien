@@ -52,3 +52,36 @@ public class Main {
         return v;
     }
 
+    private double facteur() {
+        if (courant() == '-') { pos++; return -facteur(); }
+        if (courant() == '(') {
+            pos++;
+            double v = expression();
+            if (courant() != ')') throw erreur("parenthèse fermante manquante");
+            pos++;
+            return v;
+        }
+        int debut = pos;
+        while (Character.isDigit(courant()) || courant() == '.') pos++;
+        if (debut == pos) throw erreur("nombre attendu");
+        return Double.parseDouble(texte.substring(debut, pos));
+    }
+
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        String[] expressions = args.length > 0 ? new String[]{String.join(" ", args)}
+                : new String[]{"2 + 3 * 4", "(2 + 3) * 4", "10 / 4 - 1.5", "-(3 - 8) * 2", "17 % 5",
+                               "2 * (3 + (4 - 1)) / 3", "5 / (2 - 2)", "3 + * 2"};
+        boolean erreur = false;
+        for (String e : expressions) {
+            try {
+                System.out.printf("%-24s = %s%n", e, new java.text.DecimalFormat("#.######").format(evaluer(e)));
+            } catch (IllegalArgumentException ex) {
+                System.out.printf("%-24s → erreur : %s%n", e, ex.getMessage());
+                erreur = true;
+            }
+        }
+        if (erreur && args.length > 0) System.exit(1);
+    }
+}
+
