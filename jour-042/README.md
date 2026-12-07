@@ -11,3 +11,9 @@ Un analyseur à descente récursive. La grammaire a trois niveaux : expression =
 ## Ce qu'on apprend
 L'analyse syntaxique, la récursivité mutuelle, la gestion d'erreurs précises (position de l'erreur) et la division par zéro.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
