@@ -30,3 +30,5 @@ public class Main {
         return new IllegalArgumentException(message + " à la position " + (pos + 1) + " : " + texte);
     }
 
+    private char courant() { return pos < texte.length() ? texte.charAt(pos) : '\0'; }
+
