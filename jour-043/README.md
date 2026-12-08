@@ -5,3 +5,6 @@
 ## Le problème
 Un fournisseur chinois donne des pouces et des livres, une recette étrangère des onces et des tasses, un chantier des pieds. Il faut convertir sans se tromper de catégorie (on ne convertit pas des kg en litres !).
 
+## La solution
+Chaque unité est décrite par sa catégorie et son facteur vers l'unité de base (mètre, kilogramme, litre). Convertir = multiplier par le facteur de départ puis diviser par celui d'arrivée. Une table unique remplace des dizaines de formules.
+
