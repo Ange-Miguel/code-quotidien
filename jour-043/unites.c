@@ -44,3 +44,42 @@ static const Unite *trouver(const char *symbole) {
     return NULL;
 }
 
+static int convertir(double valeur, const char *de, const char *vers) {
+    const Unite *a = trouver(de), *b = trouver(vers);
+    if (!a || !b) {
+        fprintf(stderr, "Unité inconnue : %s\n", !a ? de : vers);
+        return 0;
+    }
+    if (a->categorie != b->categorie) {
+        fprintf(stderr, "Impossible : %s (%s) → %s (%s)\n", a->nom, CATEGORIES[a->categorie],
+                b->nom, CATEGORIES[b->categorie]);
+        return 0;
+    }
+    printf("%10.3f %-4s = %12.4f %s\n", valeur, a->symbole, valeur * a->vers_base / b->vers_base, b->symbole);
+    return 1;
+}
+
+int main(int argc, char *argv[]) {
+    if (argc == 1) {
+        convertir(6.5, "in", "cm");      /* écran de téléphone */
+        convertir(5.5, "ft", "m");
+        convertir(2.2, "lb", "kg");
+        convertir(25, "kg", "lb");       /* sac de riz */
+        convertir(1, "gal", "l");
+        convertir(2, "cup", "ml");
+        convertir(42.195, "km", "mi");   /* marathon */
+        convertir(3, "kg", "l");         /* refusé */
+        printf("\nUnités disponibles :");
+        for (size_t i = 0; i < NB_UNITES; i++) printf(" %s", UNITES[i].symbole);
+        printf("\n");
+        return 0;
+    }
+    char *fin;
+    double v = argc == 4 ? strtod(argv[1], &fin) : 0;
+    if (argc != 4 || *fin) {
+        fprintf(stderr, "Usage : %s <valeur> <unité de départ> <unité d'arrivée>\n", argv[0]);
+        return 1;
+    }
+    return convertir(v, argv[2], argv[3]) ? 0 : 1;
+}
+
