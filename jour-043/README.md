@@ -8,3 +8,6 @@ Un fournisseur chinois donne des pouces et des livres, une recette étrangère d
 ## La solution
 Chaque unité est décrite par sa catégorie et son facteur vers l'unité de base (mètre, kilogramme, litre). Convertir = multiplier par le facteur de départ puis diviser par celui d'arrivée. Une table unique remplace des dizaines de formules.
 
+## Ce qu'on apprend
+Les tables de données plutôt que du code répété, la recherche dans un tableau de structures, strcmp et la vérification de cohérence.
+
