@@ -52,7 +52,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 040 | [x] | C | Simulateur de lancer de dés et statistiques |
 | 041 | [x] | Python | Pierre-feuille-ciseaux contre l'ordinateur |
 | 042 | [x] | Java | Calculatrice en ligne de commande (4 opérations + priorités simples) |
-| 043 | [ ] | C | Conversion d'unités de longueur, masse et volume |
+| 043 | [x] | C | Conversion d'unités de longueur, masse et volume |
 | 044 | [ ] | Python | Calcul de surface et de peinture nécessaire pour une pièce |
 | 045 | [ ] | Java | Calcul de la quantité de ciment / sable pour une dalle |
 | 046 | [ ] | C | Planning de révision réparti sur N jours |
