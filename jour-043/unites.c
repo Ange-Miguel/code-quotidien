@@ -18,3 +18,10 @@
 typedef enum { LONGUEUR, MASSE, VOLUME } Categorie;
 static const char *CATEGORIES[] = {"longueur", "masse", "volume"};
 
+typedef struct {
+    const char *symbole;
+    const char *nom;
+    Categorie categorie;
+    double vers_base;   /* combien d'unités de base dans 1 unité */
+} Unite;
+
