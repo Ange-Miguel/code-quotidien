@@ -11,3 +11,9 @@ Chaque unité est décrite par sa catégorie et son facteur vers l'unité de bas
 ## Ce qu'on apprend
 Les tables de données plutôt que du code répété, la recherche dans un tableau de structures, strcmp et la vérification de cohérence.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o unites unites.c -lm
+./unites
+```
+
