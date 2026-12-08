@@ -15,3 +15,6 @@
 #include <stdlib.h>
 #include <string.h>
 
+typedef enum { LONGUEUR, MASSE, VOLUME } Categorie;
+static const char *CATEGORIES[] = {"longueur", "masse", "volume"};
+
