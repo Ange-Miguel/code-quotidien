@@ -38,3 +38,9 @@ static const Unite UNITES[] = {
 };
 #define NB_UNITES (sizeof UNITES / sizeof UNITES[0])
 
+static const Unite *trouver(const char *symbole) {
+    for (size_t i = 0; i < NB_UNITES; i++)
+        if (strcmp(UNITES[i].symbole, symbole) == 0) return &UNITES[i];
+    return NULL;
+}
+
