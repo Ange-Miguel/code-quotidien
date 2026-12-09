@@ -42,3 +42,16 @@ def meilleur_achat(litres: float) -> tuple[int, dict[int, int]]:
                 meilleur = (prix, {15: n15, 5: n5, 1: n1})
     return meilleur
 
+
+def devis(nom: str, piece: Piece, couches: int = 2, rendement: float = 10.0) -> None:
+    s = piece.surface()
+    if s <= 0:
+        raise ValueError("surface nulle ou négative")
+    litres = s * couches / rendement * 1.10
+    prix, pots = meilleur_achat(litres)
+    if prix == math.inf:
+        raise ValueError("pièce trop grande pour cet outil")
+    detail = ", ".join(f"{n} × {v} L" for v, n in pots.items() if n)
+    print(f"{nom} : {s:.1f} m² à peindre, {couches} couches → {litres:.1f} L (marge 10 % incluse)")
+    print(f"   Achat conseillé : {detail} = {prix:,} FCFA\n".replace(",", " "))
+
