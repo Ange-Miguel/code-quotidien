@@ -17,3 +17,12 @@ from itertools import product
 
 POTS = {15: 32_000, 5: 12_500, 1: 3_000}   # litres → prix FCFA (exemple)
 
+
+@dataclass
+class Piece:
+    longueur: float
+    largeur: float
+    hauteur: float
+    ouvertures: list[tuple[float, float]] = field(default_factory=list)
+    plafond: bool = True
+
