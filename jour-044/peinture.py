@@ -55,3 +55,24 @@ def devis(nom: str, piece: Piece, couches: int = 2, rendement: float = 10.0) -> 
     print(f"{nom} : {s:.1f} m² à peindre, {couches} couches → {litres:.1f} L (marge 10 % incluse)")
     print(f"   Achat conseillé : {detail} = {prix:,} FCFA\n".replace(",", " "))
 
+
+def main() -> int:
+    if len(sys.argv) == 1:
+        devis("Chambre 3 × 4 m", Piece(4, 3, 2.8, [(0.9, 2.1), (1.2, 1.2)]))
+        devis("Salon 5 × 6 m", Piece(6, 5, 3.0, [(0.9, 2.1), (1.5, 1.4), (1.5, 1.4)]))
+        devis("Boutique (murs seuls)", Piece(8, 4, 3.2, [(2.5, 2.5)], plafond=False), couches=1)
+        return 0
+    try:
+        longueur, largeur, hauteur = (float(v) for v in sys.argv[1:4])
+        if min(longueur, largeur, hauteur) <= 0 or len(sys.argv) != 4:
+            raise ValueError("dimensions positives attendues")
+        devis("Votre pièce", Piece(longueur, largeur, hauteur))
+    except ValueError as e:
+        print(f"Erreur : {e}. Usage : python3 peinture.py <longueur> <largeur> <hauteur>", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
