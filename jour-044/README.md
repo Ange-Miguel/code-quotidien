@@ -2,3 +2,6 @@
 
 **Langue :** Python
 
+## Le problème
+Avant d'aller chez le quincaillier, il faut savoir combien de pots de peinture acheter. Trop peu oblige à revenir, trop coûte cher.
+
