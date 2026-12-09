@@ -26,3 +26,19 @@ class Piece:
     ouvertures: list[tuple[float, float]] = field(default_factory=list)
     plafond: bool = True
 
+    def surface(self) -> float:
+        murs = 2 * (self.longueur + self.largeur) * self.hauteur
+        trous = sum(l * h for l, h in self.ouvertures)
+        return murs - trous + (self.longueur * self.largeur if self.plafond else 0)
+
+
+def meilleur_achat(litres: float) -> tuple[int, dict[int, int]]:
+    meilleur = (math.inf, {})
+    for n15, n5, n1 in product(range(4), range(6), range(6)):
+        volume = 15 * n15 + 5 * n5 + n1
+        if volume >= litres:
+            prix = n15 * POTS[15] + n5 * POTS[5] + n1 * POTS[1]
+            if prix < meilleur[0]:
+                meilleur = (prix, {15: n15, 5: n5, 1: n1})
+    return meilleur
+
