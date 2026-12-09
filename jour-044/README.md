@@ -16,3 +16,14 @@ La géométrie appliquée, les dataclasses, l'arrondi au supérieur et une reche
 python3 peinture.py
 ```
 
+## Exemple de sortie
+```
+Chambre 3 × 4 m : 47.9 m² à peindre, 2 couches → 10.5 L (marge 10 % incluse)
+   Achat conseillé : 2 × 5 L  1 × 1 L = 28 000 FCFA
+
+Salon 5 × 6 m : 89.9 m² à peindre, 2 couches → 19.8 L (marge 10 % incluse)
+   Achat conseillé : 1 × 15 L  1 × 5 L = 44 500 FCFA
+
+Boutique (murs seuls) : 70.6 m² à peindre, 1 couches → 7.8 L (marge 10 % incluse)
+   Achat conseillé : 1 × 5 L  3 × 1 L = 21 500 FCFA
+```
