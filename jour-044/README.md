@@ -11,3 +11,8 @@ Surface des murs = périmètre × hauteur, moins les ouvertures (portes, fenêtr
 ## Ce qu'on apprend
 La géométrie appliquée, les dataclasses, l'arrondi au supérieur et une recherche exhaustive de la meilleure combinaison d'achats.
 
+## Lancer
+```bash
+python3 peinture.py
+```
+
