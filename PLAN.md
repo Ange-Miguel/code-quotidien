@@ -54,7 +54,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 042 | [x] | Java | Calculatrice en ligne de commande (4 opérations + priorités simples) |
 | 043 | [x] | C | Conversion d'unités de longueur, masse et volume |
 | 044 | [x] | Python | Calcul de surface et de peinture nécessaire pour une pièce |
-| 045 | [ ] | Java | Calcul de la quantité de ciment / sable pour une dalle |
+| 045 | [x] | Java | Calcul de la quantité de ciment / sable pour une dalle |
 | 046 | [ ] | C | Planning de révision réparti sur N jours |
 | 047 | [ ] | Python | Détecteur de doublons dans une liste de contacts |
 | 048 | [ ] | Java | Inversion des mots d'une phrase |

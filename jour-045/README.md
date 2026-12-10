@@ -17,3 +17,20 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+Terrasse (5,0 × 4,0 m, 12 cm, dosage DALLE)
+  Volume avec pertes : 2,52 m³
+  Ciment  : 18 sacs de 50 kg (~93 600 FCFA)
+  Sable   : 17 brouettes (1008 L)
+  Gravier : 34 brouettes (2016 L)
+  Eau     : ~441 L
+
+Sol de boutique (6,0 × 3,5 m, 5 cm, dosage CHAPE)
+  Volume avec pertes : 1,10 m³
+  Ciment  : 9 sacs de 50 kg (~46 800 FCFA)
+  Sable   : 19 brouettes (1103 L)
+  Eau     : ~193 L
+
+Valeurs indicatives : faites valider le dosage par un maçon ou un ingénieur.
+```
