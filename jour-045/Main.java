@@ -40,3 +40,14 @@ public class Main {
         System.out.printf("  Eau     : ~%.0f L%n%n", volume * 175);
     }
 
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        try {
+            if (args.length == 0) {
+                calculer("Terrasse", 5, 4, 12, Dosage.DALLE);
+                calculer("Sol de boutique", 6, 3.5, 5, Dosage.CHAPE);
+                System.out.println("Valeurs indicatives : faites valider le dosage par un maçon ou un ingénieur.");
+            } else if (args.length == 3 || args.length == 4) {
+                Dosage d = args.length == 4 ? Dosage.valueOf(args[3].toUpperCase(Locale.ROOT)) : Dosage.DALLE;
+                calculer("Votre ouvrage", Double.parseDouble(args[0]), Double.parseDouble(args[1]),
+                        Double.parseDouble(args[2]), d);
