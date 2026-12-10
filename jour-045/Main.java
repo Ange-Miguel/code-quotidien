@@ -21,3 +21,6 @@ public class Main {
         Dosage(int c, int s, int g) { cimentKgParM3 = c; sableLParM3 = s; gravierLParM3 = g; }
     }
 
+    static final double PERTES = 1.05;
+    static final int SAC_KG = 50, BROUETTE_L = 60, PRIX_SAC = 5_200;
+
