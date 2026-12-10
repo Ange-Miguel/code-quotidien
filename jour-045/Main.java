@@ -51,3 +51,14 @@ public class Main {
                 Dosage d = args.length == 4 ? Dosage.valueOf(args[3].toUpperCase(Locale.ROOT)) : Dosage.DALLE;
                 calculer("Votre ouvrage", Double.parseDouble(args[0]), Double.parseDouble(args[1]),
                         Double.parseDouble(args[2]), d);
+            } else {
+                throw new IllegalArgumentException("nombre d'arguments incorrect");
+            }
+        } catch (IllegalArgumentException e) {
+            System.err.println("Erreur : " + e.getMessage());
+            System.err.println("Usage : java Main <longueur m> <largeur m> <épaisseur cm> [DALLE|FONDATION|CHAPE]");
+            System.exit(1);
+        }
+    }
+}
+
