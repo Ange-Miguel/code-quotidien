@@ -11,3 +11,9 @@ Volume = longueur × largeur × épaisseur. On applique un dosage classique de b
 ## Ce qu'on apprend
 Les enums avec attributs, l'arrondi au supérieur (Math.ceil) et la conversion d'un besoin en unités d'achat.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
