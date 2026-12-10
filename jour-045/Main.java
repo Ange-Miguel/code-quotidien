@@ -14,3 +14,10 @@
  */
 import java.util.Locale;
 
+public class Main {
+    enum Dosage {
+        DALLE(350, 400, 800), FONDATION(300, 400, 800), CHAPE(400, 1000, 0);
+        final int cimentKgParM3, sableLParM3, gravierLParM3;
+        Dosage(int c, int s, int g) { cimentKgParM3 = c; sableLParM3 = s; gravierLParM3 = g; }
+    }
+
