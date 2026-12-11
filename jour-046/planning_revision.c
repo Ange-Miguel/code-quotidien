@@ -15,3 +15,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define MAX_MATIERES 8
+#define MAX_JOURS 30
+
