@@ -17,3 +17,21 @@ gcc -Wall -Wextra -o planning_revision planning_revision.c -lm
 ./planning_revision
 ```
 
+## Exemple de sortie
+```
+6 jours × 4 h = 24 h de révision
+
+Jour  1 : Électronique Maths        Électronique Maths       
+Jour  2 : Électronique Maths        Électronique Prog. C     
+Jour  3 : Électronique Maths        Électronique Prog. C     
+Jour  4 : Électronique Réseaux     Maths        Prog. C     
+Jour  5 : Électronique Réseaux     Maths        Prog. C     
+Jour  6 : Électronique Réseaux     Maths        Anglais     
+
+Bilan :
+  Électronique coef 4, difficulté 3 →  9 h (quota 9.0 h)
+  Prog. C      coef 3, difficulté 2 →  4 h (quota 4.5 h)
+  Maths        coef 3, difficulté 3 →  7 h (quota 6.8 h)
+  Réseaux     coef 2, difficulté 2 →  3 h (quota 3.0 h)
+  Anglais      coef 1, difficulté 1 →  1 h (quota 0.8 h)
+```

@@ -77,4 +77,3 @@ int main(int argc, char *argv[]) {
     planifier(matieres, 5, jours, heures);
     return 0;
 }
-
