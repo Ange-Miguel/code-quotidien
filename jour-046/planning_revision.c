@@ -56,3 +56,25 @@ static void planifier(Matiere *m, int nb, int jours, int heures_par_jour) {
                m[i].nom, m[i].coef, m[i].difficulte, m[i].fait, m[i].quota);
 }
 
+int main(int argc, char *argv[]) {
+    int jours = 6, heures = 4;
+    if (argc == 3) {
+        char *f1, *f2;
+        jours = (int)strtol(argv[1], &f1, 10);
+        heures = (int)strtol(argv[2], &f2, 10);
+        if (*f1 || *f2 || jours < 1 || jours > MAX_JOURS || heures < 1 || heures > 10) {
+            fprintf(stderr, "Usage : %s [jours 1-30] [heures par jour 1-10]\n", argv[0]);
+            return 1;
+        }
+    } else if (argc != 1) {
+        fprintf(stderr, "Usage : %s [jours] [heures par jour]\n", argv[0]);
+        return 1;
+    }
+    Matiere matieres[MAX_MATIERES] = {
+        {"Électronique", 4, 3, 0, 0}, {"Prog. C", 3, 2, 0, 0}, {"Maths", 3, 3, 0, 0},
+        {"Réseaux", 2, 2, 0, 0}, {"Anglais", 1, 1, 0, 0}
+    };
+    planifier(matieres, 5, jours, heures);
+    return 0;
+}
+
