@@ -24,3 +24,19 @@ typedef struct {
     double quota, fait;
 } Matiere;
 
+static void planifier(Matiere *m, int nb, int jours, int heures_par_jour) {
+    int poids_total = 0;
+    for (int i = 0; i < nb; i++) poids_total += m[i].coef * m[i].difficulte;
+    int total = jours * heures_par_jour;
+    for (int i = 0; i < nb; i++) {
+        m[i].quota = (double)total * m[i].coef * m[i].difficulte / poids_total;
+        m[i].fait = 0;
+    }
+    printf("%d jours × %d h = %d h de révision\n\n", jours, heures_par_jour, total);
+    for (int j = 1; j <= jours; j++) {
+        printf("Jour %2d :", j);
+        int precedente = -1;
+        for (int h = 0; h < heures_par_jour; h++) {
+            int choix = -1;
+            double meilleur = -1e9;
+            for (int i = 0; i < nb; i++) {
