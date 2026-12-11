@@ -40,3 +40,19 @@ static void planifier(Matiere *m, int nb, int jours, int heures_par_jour) {
             int choix = -1;
             double meilleur = -1e9;
             for (int i = 0; i < nb; i++) {
+                if (i == precedente && nb > 1) continue;   /* pas deux fois de suite */
+                double reste = m[i].quota - m[i].fait;
+                if (reste > meilleur) { meilleur = reste; choix = i; }
+            }
+            m[choix].fait += 1;
+            precedente = choix;
+            printf(" %-12s", m[choix].nom);
+        }
+        printf("\n");
+    }
+    printf("\nBilan :\n");
+    for (int i = 0; i < nb; i++)
+        printf("  %-12s coef %d, difficulté %d → %2.0f h (quota %.1f h)\n",
+               m[i].nom, m[i].coef, m[i].difficulte, m[i].fait, m[i].quota);
+}
+
