@@ -8,3 +8,6 @@
 ## La solution
 Chaque matière reçoit un nombre d'heures proportionnel à son coefficient × sa difficulté. On distribue ensuite les heures jour par jour en donnant toujours la prochaine heure à la matière qui a le plus grand « reste à faire » (méthode du plus fort reste), avec un maximum d'heures par jour et sans mettre deux fois de suite la même matière si possible.
 
+## Ce qu'on apprend
+La répartition proportionnelle, les algorithmes gloutons, les tableaux à deux dimensions et l'affichage d'un emploi du temps.
+
