@@ -18,3 +18,9 @@
 #define MAX_MATIERES 8
 #define MAX_JOURS 30
 
+typedef struct {
+    const char *nom;
+    int coef, difficulte;    /* difficulté de 1 (facile) à 3 (dur) */
+    double quota, fait;
+} Matiere;
+
