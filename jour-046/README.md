@@ -11,3 +11,9 @@ Chaque matière reçoit un nombre d'heures proportionnel à son coefficient × s
 ## Ce qu'on apprend
 La répartition proportionnelle, les algorithmes gloutons, les tableaux à deux dimensions et l'affichage d'un emploi du temps.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o planning_revision planning_revision.c -lm
+./planning_revision
+```
+
