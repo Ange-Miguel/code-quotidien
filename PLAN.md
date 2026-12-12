@@ -56,7 +56,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 044 | [x] | Python | Calcul de surface et de peinture nécessaire pour une pièce |
 | 045 | [x] | Java | Calcul de la quantité de ciment / sable pour une dalle |
 | 046 | [x] | C | Planning de révision réparti sur N jours |
-| 047 | [ ] | Python | Détecteur de doublons dans une liste de contacts |
+| 047 | [x] | Python | Détecteur de doublons dans une liste de contacts |
 | 048 | [ ] | Java | Inversion des mots d'une phrase |
 | 049 | [ ] | C | Compteur de fréquence des lettres d'un texte |
 | 050 | [ ] | Python | Quiz de culture générale à choix multiples avec score |
