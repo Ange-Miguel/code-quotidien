@@ -60,3 +60,32 @@ def regrouper(contacts: list[tuple[str, str]]) -> list[list[int]]:
         groupes.setdefault(uf.trouver(i), []).append(i)
     return list(groupes.values())
 
+
+def main() -> int:
+    contacts = [("Maman", "+229 01 97 12 34 56"), ("maman ", "97123456"), ("Koffi Mensah", "01 61 22 33 44"),
+                ("Kofi Mensah", "0161223355"), ("Père Gérard", "00229 01 95 00 11 22"),
+                ("Pere Gerard", "+229 0195001122"), ("Aïcha", "01 66 00 00 01"), ("Boutique Gaz", "01 52 44 44 44")]
+    if len(sys.argv) > 1:
+        try:
+            contacts = [tuple(a.split("=", 1)) for a in sys.argv[1:]]
+            if any(len(c) != 2 for c in contacts):
+                raise ValueError
+        except ValueError:
+            print("Usage : python3 doublons_contacts.py \"Nom=numéro\" ...", file=sys.stderr)
+            return 1
+    groupes = regrouper(contacts)
+    doublons = [g for g in groupes if len(g) > 1]
+    print(f"{len(contacts)} contacts → {len(groupes)} contacts uniques, {len(doublons)} groupe(s) de doublons\n")
+    for g in doublons:
+        print("Doublons :")
+        for i in g:
+            print(f"   - {contacts[i][0]!r:18} {contacts[i][1]}")
+        nom = max((contacts[i][0].strip() for i in g), key=len)
+        numeros = sorted({normaliser_numero(contacts[i][1]) for i in g})
+        print(f"   → fusion : {nom} : {', '.join('+229 ' + n for n in numeros)}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
