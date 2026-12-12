@@ -43,3 +43,20 @@ class UnionFind:
             x = self.parent[x]
         return x
 
+    def unir(self, a: int, b: int) -> None:
+        self.parent[self.trouver(a)] = self.trouver(b)
+
+
+def regrouper(contacts: list[tuple[str, str]]) -> list[list[int]]:
+    uf = UnionFind(len(contacts))
+    noms = [normaliser_nom(n) for n, _ in contacts]
+    nums = [normaliser_numero(t) for _, t in contacts]
+    for i in range(len(contacts)):
+        for j in range(i + 1, len(contacts)):
+            if nums[i] == nums[j] or difflib.SequenceMatcher(None, noms[i], noms[j]).ratio() >= 0.85:
+                uf.unir(i, j)
+    groupes = {}
+    for i in range(len(contacts)):
+        groupes.setdefault(uf.trouver(i), []).append(i)
+    return list(groupes.values())
+
