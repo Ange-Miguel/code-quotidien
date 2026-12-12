@@ -37,3 +37,9 @@ class UnionFind:
     def __init__(self, n: int):
         self.parent = list(range(n))
 
+    def trouver(self, x: int) -> int:
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]
+            x = self.parent[x]
+        return x
+
