@@ -27,3 +27,13 @@ def normaliser_numero(numero: str) -> str:
         chiffres = "01" + chiffres
     return chiffres
 
+
+def normaliser_nom(nom: str) -> str:
+    sans_accents = unicodedata.normalize("NFD", nom).encode("ascii", "ignore").decode()
+    return " ".join(sans_accents.lower().split())
+
+
+class UnionFind:
+    def __init__(self, n: int):
+        self.parent = list(range(n))
+
