@@ -11,3 +11,8 @@ On normalise chaque numéro (chiffres seulement, indicatif +229 et préfixe 01 h
 ## Ce qu'on apprend
 La normalisation de données, unicodedata, difflib et le regroupement avec une structure union-find.
 
+## Lancer
+```bash
+python3 doublons_contacts.py
+```
+
