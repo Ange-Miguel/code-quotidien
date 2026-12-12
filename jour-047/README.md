@@ -2,3 +2,6 @@
 
 **Langue :** Python
 
+## Le problème
+Après plusieurs changements de téléphone, le répertoire contient « Maman », « maman », « Maman Calavi » avec le même numéro écrit de trois façons. Il faut repérer et fusionner les doublons.
+
