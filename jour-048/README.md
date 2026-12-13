@@ -11,3 +11,9 @@ Trois versions. (1) Simple avec split et une liste inversée. (2) Avec une pile 
 ## Ce qu'on apprend
 Les piles, l'inversion en place avec deux indices, la complexité mémoire O(1) et la comparaison de plusieurs implémentations.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
