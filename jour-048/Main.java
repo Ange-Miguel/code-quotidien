@@ -39,3 +39,16 @@ public class Main {
         }
     }
 
+    static String enPlace(String phrase) {
+        char[] t = phrase.trim().replaceAll("\\s+", " ").toCharArray();
+        inverser(t, 0, t.length - 1);
+        int debut = 0;
+        for (int i = 0; i <= t.length; i++) {
+            if (i == t.length || t[i] == ' ') {
+                inverser(t, debut, i - 1);
+                debut = i + 1;
+            }
+        }
+        return new String(t);
+    }
+
