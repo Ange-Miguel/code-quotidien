@@ -52,3 +52,22 @@ public class Main {
         return new String(t);
     }
 
+    static String lettresDeChaqueMot(String phrase) {
+        StringBuilder sb = new StringBuilder();
+        for (String mot : phrase.trim().split("\\s+"))
+            sb.append(new StringBuilder(mot).reverse()).append(' ');
+        return sb.toString().trim();
+    }
+
+    public static void main(String[] args) {
+        String[] phrases = args.length > 0 ? new String[]{String.join(" ", args)}
+                : new String[]{"le zem attend devant le campus", "  Calavi   est   ma   ville  ", "un"};
+        for (String p : phrases) {
+            String a = avecListe(p), b = avecPile(p), c = enPlace(p);
+            if (!a.equals(b) || !b.equals(c)) throw new IllegalStateException("résultats différents");
+            System.out.printf("« %s »%n   mots inversés   : « %s »%n   lettres inversées : « %s »%n",
+                    p, c, lettresDeChaqueMot(p));
+        }
+    }
+}
+
