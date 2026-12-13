@@ -18,3 +18,10 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 
+public class Main {
+    static String avecListe(String phrase) {
+        List<String> mots = Arrays.asList(phrase.trim().split("\\s+"));
+        Collections.reverse(mots);
+        return String.join(" ", mots);
+    }
+
