@@ -17,3 +17,15 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+« le zem attend devant le campus »
+   mots inversés   : « campus le devant attend zem le »
+   lettres inversées : « el mez dnetta tnaved el supmac »
+«   Calavi   est   ma   ville   »
+   mots inversés   : « ville ma est Calavi »
+   lettres inversées : « ivalaC tse am elliv »
+« un »
+   mots inversés   : « un »
+   lettres inversées : « nu »
+```
