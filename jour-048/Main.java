@@ -31,3 +31,11 @@ public class Main {
         return String.join(" ", pile);
     }
 
+    static void inverser(char[] t, int debut, int fin) {
+        while (debut < fin) {
+            char c = t[debut];
+            t[debut++] = t[fin];
+            t[fin--] = c;
+        }
+    }
+
