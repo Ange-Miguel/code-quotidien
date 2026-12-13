@@ -25,3 +25,9 @@ public class Main {
         return String.join(" ", mots);
     }
 
+    static String avecPile(String phrase) {
+        Deque<String> pile = new ArrayDeque<>();
+        for (String mot : phrase.trim().split("\\s+")) pile.push(mot);
+        return String.join(" ", pile);
+    }
+
