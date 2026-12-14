@@ -43,3 +43,9 @@ static void compter(int (*suivant)(void *), void *source) {
     }
 }
 
+static int depuis_fichier(void *f) { return fgetc((FILE *)f); }
+static int depuis_chaine(void *p) {
+    const unsigned char **s = p;
+    return **s ? *(*s)++ : EOF;
+}
+
