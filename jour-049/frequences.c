@@ -34,3 +34,12 @@ static int base_accent(unsigned char c) {
     return 0;
 }
 
+static void compter(int (*suivant)(void *), void *source) {
+    int c, accent = 0;
+    while ((c = suivant(source)) != EOF) {
+        if (accent) { c = base_accent((unsigned char)c); accent = 0; }
+        else if (c == 0xC3) { accent = 1; continue; }
+        if (c && isalpha(c)) { compte[tolower(c) - 'a']++; total++; }
+    }
+}
+
