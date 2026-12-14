@@ -21,3 +21,16 @@ static const char *EXEMPLE =
     "la principale université du pays, où des milliers d'étudiants apprennent chaque année "
     "l'informatique, l'électronique et les systèmes embarqués.";
 
+static long compte[26];
+static long total;
+
+/* Octet suivant un 0xC3 en UTF-8 : lettres latines accentuées → base. */
+static int base_accent(unsigned char c) {
+    const char *table = "aaaaaaaceeeeiiii";   /* à..ï : 0xA0..0xAF */
+    if (c >= 0xA0 && c <= 0xAF) return table[c - 0xA0];
+    if (c >= 0xB2 && c <= 0xB6) return 'o';
+    if (c >= 0xB9 && c <= 0xBC) return 'u';
+    if (c >= 0x80 && c <= 0x8F) return table[c - 0x80];   /* majuscules */
+    return 0;
+}
+
