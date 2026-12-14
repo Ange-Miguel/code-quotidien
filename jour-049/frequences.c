@@ -49,3 +49,33 @@ static int depuis_chaine(void *p) {
     return **s ? *(*s)++ : EOF;
 }
 
+static int comparer(const void *a, const void *b) {
+    long x = compte[*(const int *)a], y = compte[*(const int *)b];
+    return (y > x) - (y < x);
+}
+
+int main(int argc, char *argv[]) {
+    if (argc > 2) { fprintf(stderr, "Usage : %s [fichier.txt]\n", argv[0]); return 1; }
+    if (argc == 2) {
+        FILE *f = fopen(argv[1], "r");
+        if (!f) { perror(argv[1]); return 1; }
+        compter(depuis_fichier, f);
+        fclose(f);
+    } else {
+        const unsigned char *p = (const unsigned char *)EXEMPLE;
+        compter(depuis_chaine, &p);
+    }
+    if (total == 0) { puts("Aucune lettre trouvée."); return 0; }
+    int ordre[26];
+    for (int i = 0; i < 26; i++) ordre[i] = i;
+    qsort(ordre, 26, sizeof ordre[0], comparer);
+    printf("%ld lettres analysées\n", total);
+    for (int k = 0; k < 26 && compte[ordre[k]]; k++) {
+        double pct = 100.0 * compte[ordre[k]] / total;
+        printf("  %c %5.2f %% ", 'a' + ordre[k], pct);
+        for (int j = 0; j < (int)(pct * 2); j++) putchar('#');
+        putchar('\n');
+    }
+    return 0;
+}
+
