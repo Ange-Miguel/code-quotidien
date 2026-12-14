@@ -15,3 +15,9 @@
 #include <stdlib.h>
 #include <ctype.h>
 
+static const char *EXEMPLE =
+    "Le Bénin est un pays d'Afrique de l'Ouest. Sa capitale officielle est Porto-Novo, "
+    "mais Cotonou est la plus grande ville et le centre économique. Abomey-Calavi accueille "
+    "la principale université du pays, où des milliers d'étudiants apprennent chaque année "
+    "l'informatique, l'électronique et les systèmes embarqués.";
+
