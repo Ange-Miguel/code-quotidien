@@ -58,7 +58,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 046 | [x] | C | Planning de révision réparti sur N jours |
 | 047 | [x] | Python | Détecteur de doublons dans une liste de contacts |
 | 048 | [x] | Java | Inversion des mots d'une phrase |
-| 049 | [ ] | C | Compteur de fréquence des lettres d'un texte |
+| 049 | [x] | C | Compteur de fréquence des lettres d'un texte |
 | 050 | [ ] | Python | Quiz de culture générale à choix multiples avec score |
 
 ## Phase 2 — Structures de données et fichiers
