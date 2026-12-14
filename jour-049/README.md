@@ -11,3 +11,9 @@ On lit le texte depuis un fichier (ou un texte d'exemple), on compte les 26 lett
 ## Ce qu'on apprend
 La lecture de fichier caractère par caractère avec fgetc, les tableaux de compteurs indexés, le tri d'indices et l'histogramme texte.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o frequences frequences.c -lm
+./frequences
+```
+
