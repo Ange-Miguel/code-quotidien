@@ -11,3 +11,8 @@ Les questions sont des données (liste de dictionnaires) séparées du moteur du
 ## Ce qu'on apprend
 La séparation données / logique, random.shuffle avec une graine, le calcul de score par catégorie et la validation d'une saisie.
 
+## Lancer
+```bash
+python3 quiz.py
+```
+
