@@ -56,3 +56,11 @@ def jouer(questions: list[dict], repondre) -> None:
     for cat, (bon, nb) in scores.items():
         print(f"   {cat:13} {bon}/{nb}")
 
+
+def saisie(q: dict) -> str:
+    while True:
+        r = input("   Votre réponse (A-D) : ").strip().upper()
+        if r in ("A", "B", "C", "D"):
+            return r
+        print("   Répondez par A, B, C ou D.")
+
