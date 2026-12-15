@@ -64,3 +64,21 @@ def saisie(q: dict) -> str:
             return r
         print("   Répondez par A, B, C ou D.")
 
+
+def main() -> int:
+    if sys.argv[1:] == ["--jouer"]:
+        jouer(preparer(random.Random()), saisie)
+        return 0
+    if len(sys.argv) > 1:
+        print("Usage : python3 quiz.py [--jouer]", file=sys.stderr)
+        return 1
+    rng = random.Random(50)
+    # Joueur simulé : connaît la bonne réponse 70 % du temps
+    simule = lambda q: "ABCD"[q["choix"].index(q["bonne"])] if rng.random() < 0.7 else rng.choice("ABCD")
+    jouer(preparer(rng), simule)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
