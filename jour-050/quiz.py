@@ -39,3 +39,20 @@ def preparer(rng: random.Random) -> list[dict]:
         rng.shuffle(q["choix"])
     return questions
 
+
+def jouer(questions: list[dict], repondre) -> None:
+    scores = defaultdict(lambda: [0, 0])
+    for i, q in enumerate(questions, 1):
+        print(f"{i}. {q['q']}")
+        for lettre, choix in zip("ABCD", q["choix"]):
+            print(f"   {lettre}) {choix}")
+        reponse = repondre(q)
+        juste = q["choix"]["ABCD".index(reponse)] == q["bonne"]
+        scores[q["cat"]][0] += juste
+        scores[q["cat"]][1] += 1
+        print(f"   → {reponse} : {'bonne réponse !' if juste else 'raté, c était ' + q['bonne']}\n")
+    total = sum(s[0] for s in scores.values())
+    print(f"Score final : {total}/{len(questions)} ({100 * total / len(questions):.0f} %)")
+    for cat, (bon, nb) in scores.items():
+        print(f"   {cat:13} {bon}/{nb}")
+
