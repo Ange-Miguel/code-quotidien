@@ -16,3 +16,21 @@ La séparation données / logique, random.shuffle avec une graine, le calcul de 
 python3 quiz.py
 ```
 
+## Exemple de sortie
+```
+1. Quelle est la capitale officielle du Bénin ?
+   A) Abomey
+   B) Cotonou
+   C) Porto-Novo
+   D) Parakou
+   → D : raté, c était Porto-Novo
+
+2. Quel est le plus long fleuve d'Afrique ?
+   A) Le Zambèze
+   B) Le Nil
+   C) Le Niger
+   D) Le Congo
+   → B : bonne réponse !
+
+3. Qui a créé le langage C ?
+```
