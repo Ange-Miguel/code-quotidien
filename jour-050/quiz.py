@@ -13,3 +13,29 @@ import random
 import sys
 from collections import defaultdict
 
+QUESTIONS = [
+    {"cat": "Bénin", "q": "Quelle est la capitale officielle du Bénin ?",
+     "bonne": "Porto-Novo", "fausses": ["Cotonou", "Parakou", "Abomey"]},
+    {"cat": "Bénin", "q": "En quelle année le Dahomey est-il devenu indépendant ?",
+     "bonne": "1960", "fausses": ["1958", "1975", "1990"]},
+    {"cat": "Sciences", "q": "Quelle est l'unité de la résistance électrique ?",
+     "bonne": "L'ohm", "fausses": ["Le volt", "L'ampère", "Le watt"]},
+    {"cat": "Sciences", "q": "Combien de bits dans un octet ?",
+     "bonne": "8", "fausses": ["4", "16", "10"]},
+    {"cat": "Informatique", "q": "Qui a créé le langage C ?",
+     "bonne": "Dennis Ritchie", "fausses": ["Bill Gates", "Guido van Rossum", "James Gosling"]},
+    {"cat": "Informatique", "q": "Que signifie IoT ?",
+     "bonne": "Internet des objets", "fausses": ["Interface of Things", "Input Output Test", "Internet Online Tool"]},
+    {"cat": "Afrique", "q": "Quel est le plus long fleuve d'Afrique ?",
+     "bonne": "Le Nil", "fausses": ["Le Congo", "Le Niger", "Le Zambèze"]},
+]
+
+
+def preparer(rng: random.Random) -> list[dict]:
+    questions = [dict(q) for q in QUESTIONS]
+    rng.shuffle(questions)
+    for q in questions:
+        q["choix"] = [q["bonne"], *q["fausses"]]
+        rng.shuffle(q["choix"])
+    return questions
+
