@@ -54,3 +54,17 @@ public class Main {
         Files.write(fichier, lignes);
     }
 
+    void charger(Path fichier) throws IOException {
+        List<String> lignes = Files.readAllLines(fichier);
+        for (String l : lignes.subList(1, lignes.size())) {
+            List<String> f = decouper(l);
+            if (f.size() == 4) ajouter(new Contact(f.get(0), f.get(1), f.get(2), f.get(3)));
+        }
+    }
+
+    List<Contact> rechercher(String motif) {
+        String m = motif.toLowerCase(Locale.ROOT);
+        return contacts.values().stream()
+                .filter(c -> (c.nom() + " " + c.ville() + " " + c.email()).toLowerCase(Locale.ROOT).contains(m)).toList();
+    }
+
