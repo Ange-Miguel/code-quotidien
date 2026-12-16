@@ -17,3 +17,19 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+Fichier CSV écrit :
+  nom,telephone,email,ville
+  Adjovi Mireille,+229 01 97 33 44 55,mireille@exemple.bj,Abomey-Calavi
+  "Boutique ""Le Bon Prix""",+229 01 52 00 00 00,contact@bonprix.bj,Godomey
+  "Zinsou, Paul",+229 01 66 00 11 22,paul@exemple.bj,Cotonou
+
+Carnet relu (trié) :
+  Adjovi Mireille          +229 01 97 33 44 55  mireille@exemple.bj          Abomey-Calavi
+  Boutique "Le Bon Prix"   +229 01 52 00 00 00  contact@bonprix.bj           Godomey
+  Zinsou, Paul             +229 01 66 00 11 22  paul@exemple.bj              Cotonou
+
+Recherche « calavi » :
+  Adjovi Mireille          +229 01 97 33 44 55  mireille@exemple.bj          Abomey-Calavi
+```
