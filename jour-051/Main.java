@@ -20,3 +20,25 @@ public class Main {
 
     private final TreeMap<String, Contact> contacts = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
+    static String echapper(String champ) {
+        if (champ.contains(",") || champ.contains("\"")) return "\"" + champ.replace("\"", "\"\"") + "\"";
+        return champ;
+    }
+
+    static List<String> decouper(String ligne) {
+        List<String> champs = new ArrayList<>();
+        StringBuilder sb = new StringBuilder();
+        boolean entreGuillemets = false;
+        for (int i = 0; i < ligne.length(); i++) {
+            char c = ligne.charAt(i);
+            if (c == '"') {
+                if (entreGuillemets && i + 1 < ligne.length() && ligne.charAt(i + 1) == '"') { sb.append('"'); i++; }
+                else entreGuillemets = !entreGuillemets;
+            } else if (c == ',' && !entreGuillemets) {
+                champs.add(sb.toString()); sb.setLength(0);
+            } else sb.append(c);
+        }
+        champs.add(sb.toString());
+        return champs;
+    }
+
