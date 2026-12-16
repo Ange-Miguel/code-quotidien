@@ -42,3 +42,15 @@ public class Main {
         return champs;
     }
 
+    void ajouter(Contact c) {
+        if (c.nom().isBlank()) throw new IllegalArgumentException("nom obligatoire");
+        contacts.put(c.nom(), c);
+    }
+
+    void sauver(Path fichier) throws IOException {
+        List<String> lignes = new ArrayList<>(List.of("nom,telephone,email,ville"));
+        for (Contact c : contacts.values())
+            lignes.add(String.join(",", echapper(c.nom()), echapper(c.telephone()), echapper(c.email()), echapper(c.ville())));
+        Files.write(fichier, lignes);
+    }
+
