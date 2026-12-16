@@ -68,3 +68,41 @@ public class Main {
                 .filter(c -> (c.nom() + " " + c.ville() + " " + c.email()).toLowerCase(Locale.ROOT).contains(m)).toList();
     }
 
+    static void afficher(Collection<Contact> liste) {
+        for (Contact c : liste) System.out.printf("  %-24s %-20s %-28s %s%n", c.nom(), c.telephone(), c.email(), c.ville());
+    }
+
+    public static void main(String[] args) throws IOException {
+        Locale.setDefault(Locale.FRANCE);
+        if (args.length > 0) {
+            Path fichier = Path.of(args[0]);
+            if (!Files.isRegularFile(fichier)) {
+                System.err.println("Fichier introuvable : " + args[0] + ". Usage : java Main <carnet.csv> [recherche]");
+                System.exit(1);
+            }
+            Main carnet = new Main();
+            carnet.charger(fichier);
+            afficher(args.length > 1 ? carnet.rechercher(args[1]) : carnet.contacts.values());
+            return;
+        }
+        Path tmp = Files.createTempFile("carnet", ".csv");
+        try {
+            Main carnet = new Main();
+            carnet.ajouter(new Contact("Zinsou, Paul", "+229 01 66 00 11 22", "paul@exemple.bj", "Cotonou"));
+            carnet.ajouter(new Contact("Adjovi Mireille", "+229 01 97 33 44 55", "mireille@exemple.bj", "Abomey-Calavi"));
+            carnet.ajouter(new Contact("Boutique \"Le Bon Prix\"", "+229 01 52 00 00 00", "contact@bonprix.bj", "Godomey"));
+            carnet.sauver(tmp);
+            System.out.println("Fichier CSV écrit :");
+            Files.readAllLines(tmp).forEach(l -> System.out.println("  " + l));
+            Main relu = new Main();
+            relu.charger(tmp);
+            System.out.println("\nCarnet relu (trié) :");
+            afficher(relu.contacts.values());
+            System.out.println("\nRecherche « calavi » :");
+            afficher(relu.rechercher("calavi"));
+        } finally {
+            Files.deleteIfExists(tmp);
+        }
+    }
+}
+
