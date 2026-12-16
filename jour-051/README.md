@@ -11,3 +11,9 @@ Chaque contact est un record (nom, téléphone, e-mail, ville). Le carnet est en
 ## Ce qu'on apprend
 La persistance en CSV, l'échappement de caractères, les TreeMap pour garder un ordre trié et la gestion des fichiers temporaires.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
