@@ -15,3 +15,8 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 
+public class Main {
+    record Contact(String nom, String telephone, String email, String ville) {}
+
+    private final TreeMap<String, Contact> contacts = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+
