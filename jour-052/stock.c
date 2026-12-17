@@ -35,3 +35,21 @@ static Produit *chercher(const char *ref) {
     return NULL;
 }
 
+static void ajouter(const char *ref, const char *nom, int stock, int seuil, long achat, long vente) {
+    if (nb_produits >= MAX_PRODUITS) return;
+    Produit *p = &catalogue[nb_produits++];
+    snprintf(p->ref, sizeof p->ref, "%s", ref);
+    snprintf(p->nom, sizeof p->nom, "%s", nom);
+    p->stock = stock; p->seuil = seuil; p->prix_achat = achat; p->prix_vente = vente; p->ventes = 0;
+}
+
+static Code vendre(const char *ref, int quantite) {
+    Produit *p = chercher(ref);
+    if (!p) return INTROUVABLE;
+    if (quantite <= 0) return QUANTITE_INVALIDE;
+    if (quantite > p->stock) return STOCK_INSUFFISANT;
+    p->stock -= quantite;
+    p->ventes += quantite;
+    return OK;
+}
+
