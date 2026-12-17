@@ -66,3 +66,42 @@ static void operation(const char *libelle, const char *ref, int q, Code (*f)(con
     printf("  %-9s %-6s x%-3d → %s\n", libelle, ref, q, MESSAGES[c]);
 }
 
+static void rapport(void) {
+    long valeur = 0, marge = 0;
+    printf("\n%-6s %-24s %6s %6s %10s\n", "Réf", "Produit", "Stock", "Seuil", "Valeur");
+    for (int i = 0; i < nb_produits; i++) {
+        Produit *p = &catalogue[i];
+        valeur += (long)p->stock * p->prix_achat;
+        marge += p->ventes * (p->prix_vente - p->prix_achat);
+        printf("%-6s %-24s %6d %6d %10ld%s\n", p->ref, p->nom, p->stock, p->seuil,
+               (long)p->stock * p->prix_achat, p->stock <= p->seuil ? "  ⚠ à recommander" : "");
+    }
+    printf("Valeur du stock : %ld FCFA | marge réalisée : %ld FCFA\n", valeur, marge);
+    printf("\nBon de commande suggéré (remonter à 3 × le seuil) :\n");
+    for (int i = 0; i < nb_produits; i++)
+        if (catalogue[i].stock <= catalogue[i].seuil)
+            printf("  %-24s : %d unité(s)\n", catalogue[i].nom, 3 * catalogue[i].seuil - catalogue[i].stock);
+}
+
+int main(int argc, char *argv[]) {
+    (void)argv;
+    if (argc > 1) {
+        fprintf(stderr, "Ce programme est une démonstration : lancez-le sans argument.\n");
+        return 1;
+    }
+    ajouter("SAV01", "Savon de Marseille", 40, 10, 250, 400);
+    ajouter("HUI05", "Huile 5 L", 12, 5, 6500, 7800);
+    ajouter("RIZ25", "Riz 25 kg", 6, 4, 14500, 16500);
+    ajouter("SUC01", "Sucre 1 kg", 20, 8, 600, 800);
+    puts("Journal des opérations :");
+    operation("vente", "SAV01", 25, vendre);
+    operation("vente", "HUI05", 8, vendre);
+    operation("vente", "RIZ25", 7, vendre);   /* refusée */
+    operation("vente", "RIZ25", 3, vendre);
+    operation("vente", "LAIT1", 1, vendre);   /* inconnu */
+    operation("réception", "SAV01", 20, recevoir);
+    operation("vente", "SUC01", 14, vendre);
+    rapport();
+    return 0;
+}
+
