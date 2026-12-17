@@ -11,3 +11,9 @@ Chaque produit a un stock, un seuil d'alerte et un prix. Les opérations (récep
 ## Ce qu'on apprend
 Les tableaux de structures, les fonctions qui renvoient un code d'erreur, la recherche par référence et les rapports de synthèse.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o stock stock.c -lm
+./stock
+```
+
