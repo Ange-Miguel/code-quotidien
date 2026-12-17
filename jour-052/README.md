@@ -5,3 +5,6 @@
 ## Le problème
 Une boutique perd des ventes quand un produit populaire est en rupture, et immobilise de l'argent dans des produits qui ne partent pas.
 
+## La solution
+Chaque produit a un stock, un seuil d'alerte et un prix. Les opérations (réception, vente) sont des fonctions qui vérifient les règles (pas de vente au-delà du stock). On calcule la valeur du stock et la liste des produits à recommander, avec une quantité suggérée.
+
