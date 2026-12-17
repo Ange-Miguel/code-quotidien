@@ -53,3 +53,16 @@ static Code vendre(const char *ref, int quantite) {
     return OK;
 }
 
+static Code recevoir(const char *ref, int quantite) {
+    Produit *p = chercher(ref);
+    if (!p) return INTROUVABLE;
+    if (quantite <= 0) return QUANTITE_INVALIDE;
+    p->stock += quantite;
+    return OK;
+}
+
+static void operation(const char *libelle, const char *ref, int q, Code (*f)(const char *, int)) {
+    Code c = f(ref, q);
+    printf("  %-9s %-6s x%-3d → %s\n", libelle, ref, q, MESSAGES[c]);
+}
+
