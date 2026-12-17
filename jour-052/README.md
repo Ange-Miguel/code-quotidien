@@ -2,3 +2,6 @@
 
 **Langue :** C
 
+## Le problème
+Une boutique perd des ventes quand un produit populaire est en rupture, et immobilise de l'argent dans des produits qui ne partent pas.
+
