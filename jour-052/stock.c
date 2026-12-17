@@ -15,3 +15,14 @@
 
 #define MAX_PRODUITS 50
 
+typedef struct {
+    char ref[12];
+    char nom[40];
+    int stock, seuil;
+    long prix_achat, prix_vente;
+    long ventes;
+} Produit;
+
+typedef enum { OK, INTROUVABLE, STOCK_INSUFFISANT, QUANTITE_INVALIDE } Code;
+static const char *MESSAGES[] = {"ok", "produit introuvable", "stock insuffisant", "quantité invalide"};
+
