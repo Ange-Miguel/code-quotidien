@@ -66,7 +66,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | Jour | Statut | Langue | Problème |
 |---|---|---|---|
 | 051 | [x] | Java | Carnet d'adresses enregistré dans un fichier |
-| 052 | [ ] | C | Gestion de stock d'une boutique (ajout, vente, alerte rupture) |
+| 052 | [x] | C | Gestion de stock d'une boutique (ajout, vente, alerte rupture) |
 | 053 | [ ] | Python | Journal des dépenses quotidiennes avec total mensuel |
 | 054 | [ ] | Java | Gestionnaire de tâches (to-do) avec priorités, sauvegardé en fichier |
 | 055 | [ ] | C | Lecture d'un fichier CSV de ventes et total par produit |
