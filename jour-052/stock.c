@@ -26,3 +26,12 @@ typedef struct {
 typedef enum { OK, INTROUVABLE, STOCK_INSUFFISANT, QUANTITE_INVALIDE } Code;
 static const char *MESSAGES[] = {"ok", "produit introuvable", "stock insuffisant", "quantité invalide"};
 
+static Produit catalogue[MAX_PRODUITS];
+static int nb_produits;
+
+static Produit *chercher(const char *ref) {
+    for (int i = 0; i < nb_produits; i++)
+        if (strcmp(catalogue[i].ref, ref) == 0) return &catalogue[i];
+    return NULL;
+}
+
