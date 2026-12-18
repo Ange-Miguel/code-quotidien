@@ -8,3 +8,6 @@
 ## La solution
 Les dépenses sont enregistrées dans un fichier CSV (date, catégorie, montant, note). Le programme calcule le total par mois et par catégorie, compare au budget fixé pour chaque catégorie et signale les dépassements, avec un graphique en barres.
 
+## Ce qu'on apprend
+Le module csv, datetime, les regroupements avec defaultdict, les fichiers temporaires et la présentation d'un rapport.
+
