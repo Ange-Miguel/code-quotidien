@@ -17,3 +17,5 @@ import tempfile
 from collections import defaultdict
 from datetime import date
 
+BUDGET = {"transport": 15000, "nourriture": 40000, "téléphone": 5000, "sorties": 10000, "études": 10000}
+
