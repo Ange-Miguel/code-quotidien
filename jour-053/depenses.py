@@ -47,3 +47,32 @@ def rapport(fichier: str) -> None:
             print(f"   {cat:11} {montant:>8,} {barre}{alerte}".replace(",", " "))
         print()
 
+
+def main() -> int:
+    if len(sys.argv) == 2:
+        if not os.path.isfile(sys.argv[1]):
+            print(f"Fichier introuvable : {sys.argv[1]}", file=sys.stderr)
+            return 1
+        rapport(sys.argv[1])
+        return 0
+    if len(sys.argv) > 2:
+        print("Usage : python3 depenses.py [depenses.csv]", file=sys.stderr)
+        return 1
+    with tempfile.TemporaryDirectory() as dossier:
+        fichier = os.path.join(dossier, "depenses.csv")
+        exemples = [
+            (date(2026, 9, 2), "transport", 800, "zem campus"), (date(2026, 9, 2), "nourriture", 1500, "midi"),
+            (date(2026, 9, 5), "téléphone", 2000, "forfait"), (date(2026, 9, 12), "sorties", 7000, "anniversaire"),
+            (date(2026, 9, 20), "études", 6500, "polycopiés"), (date(2026, 9, 28), "sorties", 5000, "maquis"),
+            (date(2026, 10, 1), "nourriture", 25000, "marché"), (date(2026, 10, 3), "transport", 9000, "semaine"),
+            (date(2026, 10, 15), "nourriture", 18000, "marché"), (date(2026, 10, 20), "téléphone", 2000, "forfait"),
+        ]
+        for e in exemples:
+            ajouter(fichier, *e)
+        rapport(fichier)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
