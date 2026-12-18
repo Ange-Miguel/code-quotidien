@@ -19,3 +19,14 @@ from datetime import date
 
 BUDGET = {"transport": 15000, "nourriture": 40000, "téléphone": 5000, "sorties": 10000, "études": 10000}
 
+
+def ajouter(fichier: str, jour: date, categorie: str, montant: int, note: str = "") -> None:
+    if montant <= 0:
+        raise ValueError("montant positif attendu")
+    nouveau = not os.path.exists(fichier)
+    with open(fichier, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if nouveau:
+            w.writerow(["date", "categorie", "montant", "note"])
+        w.writerow([jour.isoformat(), categorie.lower(), montant, note])
+
