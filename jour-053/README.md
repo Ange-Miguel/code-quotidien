@@ -11,3 +11,8 @@ Les dépenses sont enregistrées dans un fichier CSV (date, catégorie, montant,
 ## Ce qu'on apprend
 Le module csv, datetime, les regroupements avec defaultdict, les fichiers temporaires et la présentation d'un rapport.
 
+## Lancer
+```bash
+python3 depenses.py
+```
+
