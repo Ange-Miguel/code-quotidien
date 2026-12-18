@@ -30,3 +30,20 @@ def ajouter(fichier: str, jour: date, categorie: str, montant: int, note: str = 
             w.writerow(["date", "categorie", "montant", "note"])
         w.writerow([jour.isoformat(), categorie.lower(), montant, note])
 
+
+def rapport(fichier: str) -> None:
+    par_mois = defaultdict(lambda: defaultdict(int))
+    with open(fichier, newline="", encoding="utf-8") as f:
+        for ligne in csv.DictReader(f):
+            mois = ligne["date"][:7]
+            par_mois[mois][ligne["categorie"]] += int(ligne["montant"])
+    for mois, categories in sorted(par_mois.items()):
+        total = sum(categories.values())
+        print(f"Mois {mois} : total {total:,} FCFA".replace(",", " "))
+        for cat, montant in sorted(categories.items(), key=lambda x: -x[1]):
+            budget = BUDGET.get(cat)
+            barre = "█" * (montant * 30 // max(categories.values()))
+            alerte = f" ⚠ dépasse le budget de {montant - budget:,}".replace(",", " ") if budget and montant > budget else ""
+            print(f"   {cat:11} {montant:>8,} {barre}{alerte}".replace(",", " "))
+        print()
+
