@@ -11,3 +11,9 @@ Chaque tâche a une priorité (HAUTE, MOYENNE, BASSE) et une échéance. Une Pri
 ## Ce qu'on apprend
 PriorityQueue et Comparator composés, les enums, LocalDate et la sérialisation simple d'objets dans un fichier.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
