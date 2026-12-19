@@ -33,3 +33,9 @@ public class Main {
         Files.write(f, taches.stream().map(Tache::versLigne).toList());
     }
 
+    static PriorityQueue<Tache> charger(Path f) throws IOException {
+        PriorityQueue<Tache> file = new PriorityQueue<>(ORDRE);
+        for (String l : Files.readAllLines(f)) if (!l.isBlank()) file.add(Tache.depuisLigne(l));
+        return file;
+    }
+
