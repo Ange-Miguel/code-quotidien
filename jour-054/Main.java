@@ -16,3 +16,6 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
+public class Main {
+    enum Priorite { HAUTE, MOYENNE, BASSE }
+
