@@ -17,3 +17,14 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+Tâches par ordre de traitement :
+ 1. [HAUTE  ] Livrer l'animation au client           2026-10-27 (EN RETARD de 1 j)
+ 2. [HAUTE  ] Réviser électronique numérique         2026-10-31 (dans 3 j)
+ 3. [MOYENNE] Pousser le code du jour                2026-10-28 (aujourd'hui)
+ 4. [MOYENNE] Commander le stock d'écouteurs         2026-11-04 (dans 7 j)
+ 5. [BASSE  ] Répondre aux messages WhatsApp         2026-10-28 (aujourd'hui)
+
+À faire maintenant : Livrer l'animation au client
+```
