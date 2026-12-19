@@ -39,3 +39,45 @@ public class Main {
         return file;
     }
 
+    static void afficher(PriorityQueue<Tache> file, LocalDate aujourdHui) {
+        PriorityQueue<Tache> copie = new PriorityQueue<>(file);
+        int n = 1;
+        while (!copie.isEmpty()) {
+            Tache t = copie.poll();
+            long jours = ChronoUnit.DAYS.between(aujourdHui, t.echeance());
+            String etat = jours < 0 ? "EN RETARD de " + (-jours) + " j" : jours == 0 ? "aujourd'hui" : "dans " + jours + " j";
+            System.out.printf("%2d. [%-7s] %-38s %s (%s)%n", n++, t.priorite(), t.titre(), t.echeance(), etat);
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        Locale.setDefault(Locale.FRANCE);
+        if (args.length > 0) {
+            try {
+                afficher(charger(Path.of(args[0])), LocalDate.now());
+            } catch (IOException | RuntimeException e) {
+                System.err.println("Fichier de tâches illisible : " + args[0]);
+                System.exit(1);
+            }
+            return;
+        }
+        LocalDate ref = LocalDate.of(2026, 10, 28);
+        List<Tache> taches = List.of(
+                new Tache("Réviser électronique numérique", Priorite.HAUTE, ref.plusDays(3)),
+                new Tache("Livrer l'animation au client", Priorite.HAUTE, ref.minusDays(1)),
+                new Tache("Répondre aux messages WhatsApp", Priorite.BASSE, ref),
+                new Tache("Commander le stock d'écouteurs", Priorite.MOYENNE, ref.plusDays(7)),
+                new Tache("Pousser le code du jour", Priorite.MOYENNE, ref));
+        Path tmp = Files.createTempFile("taches", ".txt");
+        try {
+            sauver(tmp, taches);
+            System.out.println("Tâches par ordre de traitement :");
+            PriorityQueue<Tache> file = charger(tmp);
+            afficher(file, ref);
+            System.out.println("\nÀ faire maintenant : " + file.peek().titre());
+        } finally {
+            Files.deleteIfExists(tmp);
+        }
+    }
+}
+
