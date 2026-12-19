@@ -19,3 +19,13 @@ import java.util.*;
 public class Main {
     enum Priorite { HAUTE, MOYENNE, BASSE }
 
+    record Tache(String titre, Priorite priorite, LocalDate echeance) {
+        String versLigne() { return priorite + "|" + echeance + "|" + titre; }
+        static Tache depuisLigne(String l) {
+            String[] p = l.split("\\|", 3);
+            return new Tache(p[2], Priorite.valueOf(p[0]), LocalDate.parse(p[1]));
+        }
+    }
+
+    static final Comparator<Tache> ORDRE = Comparator.comparing(Tache::priorite).thenComparing(Tache::echeance);
+
