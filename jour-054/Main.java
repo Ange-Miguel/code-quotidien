@@ -29,3 +29,7 @@ public class Main {
 
     static final Comparator<Tache> ORDRE = Comparator.comparing(Tache::priorite).thenComparing(Tache::echeance);
 
+    static void sauver(Path f, Collection<Tache> taches) throws IOException {
+        Files.write(f, taches.stream().map(Tache::versLigne).toList());
+    }
+
