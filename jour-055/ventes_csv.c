@@ -30,3 +30,10 @@ static Total *total_pour(const char *nom) {
     return &totaux[nb++];
 }
 
+static int lire_entier(const char *s, long *v) {
+    char *fin;
+    if (!s) return 0;
+    *v = strtol(s, &fin, 10);
+    return *fin == '\0' || *fin == '\n' || *fin == '\r';
+}
+
