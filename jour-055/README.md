@@ -11,3 +11,9 @@ On lit le fichier ligne par ligne avec fgets, on découpe chaque ligne avec strt
 ## Ce qu'on apprend
 Fgets, strtok_r, strtol avec contrôle d'erreur, tmpfile et l'agrégation de données.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o ventes_csv ventes_csv.c -lm
+./ventes_csv
+```
+
