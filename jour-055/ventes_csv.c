@@ -23,3 +23,10 @@ typedef struct { char nom[48]; long quantite; long montant; } Total;
 static Total totaux[MAX_PRODUITS];
 static int nb;
 
+static Total *total_pour(const char *nom) {
+    for (int i = 0; i < nb; i++) if (strcmp(totaux[i].nom, nom) == 0) return &totaux[i];
+    if (nb == MAX_PRODUITS) return NULL;
+    snprintf(totaux[nb].nom, sizeof totaux[nb].nom, "%s", nom);
+    return &totaux[nb++];
+}
+
