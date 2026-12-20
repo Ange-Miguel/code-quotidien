@@ -17,3 +17,13 @@ gcc -Wall -Wextra -o ventes_csv ventes_csv.c -lm
 ./ventes_csv
 ```
 
+## Exemple de sortie
+```
+Produit                    Qté    CA (FCFA)
+Écouteurs                    5        22500
+Chargeur                      5        12500
+Câble USB-C                 14        21000
+Montre                        1        12000
+Chiffre d'affaires total : 68000 FCFA (1 ligne(s) ignorée(s))
+  ligne 6 ignorée (format invalide)
+```

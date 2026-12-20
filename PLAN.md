@@ -69,7 +69,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 052 | [x] | C | Gestion de stock d'une boutique (ajout, vente, alerte rupture) |
 | 053 | [x] | Python | Journal des dépenses quotidiennes avec total mensuel |
 | 054 | [x] | Java | Gestionnaire de tâches (to-do) avec priorités, sauvegardé en fichier |
-| 055 | [ ] | C | Lecture d'un fichier CSV de ventes et total par produit |
+| 055 | [x] | C | Lecture d'un fichier CSV de ventes et total par produit |
 | 056 | [ ] | Python | Export d'un rapport de ventes en CSV |
 | 057 | [ ] | Java | Pile (stack) : vérifier l'équilibre des parenthèses d'une formule |
 | 058 | [ ] | C | File d'attente (queue) : simulation d'un guichet de banque |
