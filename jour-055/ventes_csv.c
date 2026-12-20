@@ -18,3 +18,8 @@
 
 #define MAX_PRODUITS 64
 
+typedef struct { char nom[48]; long quantite; long montant; } Total;
+
+static Total totaux[MAX_PRODUITS];
+static int nb;
+
