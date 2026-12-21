@@ -31,3 +31,13 @@ def generer_ventes(seed: int = 56) -> list[tuple[date, str, int]]:
                 ventes.append((debut + timedelta(days=jour), produit, q * prix))
     return ventes
 
+
+def tableau_croise(ventes):
+    table = defaultdict(lambda: defaultdict(int))
+    semaines = set()
+    for d, produit, montant in ventes:
+        s = f"S{d.isocalendar().week:02d}"
+        semaines.add(s)
+        table[produit][s] += montant
+    return table, sorted(semaines)
+
