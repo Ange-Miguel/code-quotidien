@@ -11,3 +11,8 @@ Le comptable, l'associé ou l'investisseur veut un fichier qu'il peut ouvrir dan
 ## Ce qu'on apprend
 Le module csv (DictWriter), isocalendar pour les semaines, le tableau croisé et les détails pratiques d'encodage des fichiers.
 
+## Lancer
+```bash
+python3 rapport_csv.py
+```
+
