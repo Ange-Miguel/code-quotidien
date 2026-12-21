@@ -60,3 +60,28 @@ def exporter(ventes, chemin: str) -> None:
             w.writerow(ligne)
         w.writerow({"Produit": "TOTAL", **totaux, "Total": sum(totaux.values()), "Évolution": ""})
 
+
+def main() -> int:
+    if len(sys.argv) > 2:
+        print("Usage : python3 rapport_csv.py [fichier_sortie.csv]", file=sys.stderr)
+        return 1
+    ventes = generer_ventes()
+    if len(sys.argv) == 2:
+        if not sys.argv[1].endswith(".csv"):
+            print("Le fichier de sortie doit finir par .csv", file=sys.stderr)
+            return 1
+        exporter(ventes, sys.argv[1])
+        print(f"Rapport écrit dans {sys.argv[1]}")
+        return 0
+    with tempfile.TemporaryDirectory() as d:
+        chemin = os.path.join(d, "rapport_ventes.csv")
+        exporter(ventes, chemin)
+        print(f"{len(ventes)} ventes → rapport CSV (aperçu) :\n")
+        with open(chemin, encoding="utf-8-sig") as f:
+            print(f.read())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
