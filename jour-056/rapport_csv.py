@@ -41,3 +41,22 @@ def tableau_croise(ventes):
         table[produit][s] += montant
     return table, sorted(semaines)
 
+
+def exporter(ventes, chemin: str) -> None:
+    table, semaines = tableau_croise(ventes)
+    colonnes = ["Produit", *semaines, "Total", "Évolution"]
+    with open(chemin, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=colonnes, delimiter=";")
+        w.writeheader()
+        totaux = defaultdict(int)
+        for produit in sorted(table):
+            ligne = {"Produit": produit}
+            for s in semaines:
+                ligne[s] = table[produit][s]
+                totaux[s] += table[produit][s]
+            ligne["Total"] = sum(table[produit].values())
+            premier, dernier = table[produit][semaines[0]], table[produit][semaines[-1]]
+            ligne["Évolution"] = f"{(dernier - premier) / premier:+.0%}" if premier else "n/a"
+            w.writerow(ligne)
+        w.writerow({"Produit": "TOTAL", **totaux, "Total": sum(totaux.values()), "Évolution": ""})
+
