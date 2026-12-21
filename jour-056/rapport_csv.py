@@ -19,3 +19,15 @@ from collections import defaultdict
 from datetime import date, timedelta
 import random
 
+def generer_ventes(seed: int = 56) -> list[tuple[date, str, int]]:
+    rng = random.Random(seed)
+    produits = {"Écouteurs": 4500, "Chargeur": 2500, "Montre": 12000, "Lampe solaire": 6000}
+    debut = date(2026, 9, 7)
+    ventes = []
+    for jour in range(28):
+        for produit, prix in produits.items():
+            q = rng.randint(0, 4)
+            if q:
+                ventes.append((debut + timedelta(days=jour), produit, q * prix))
+    return ventes
+
