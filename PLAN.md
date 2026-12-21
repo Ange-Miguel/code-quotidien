@@ -70,7 +70,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 053 | [x] | Python | Journal des dépenses quotidiennes avec total mensuel |
 | 054 | [x] | Java | Gestionnaire de tâches (to-do) avec priorités, sauvegardé en fichier |
 | 055 | [x] | C | Lecture d'un fichier CSV de ventes et total par produit |
-| 056 | [ ] | Python | Export d'un rapport de ventes en CSV |
+| 056 | [x] | Python | Export d'un rapport de ventes en CSV |
 | 057 | [ ] | Java | Pile (stack) : vérifier l'équilibre des parenthèses d'une formule |
 | 058 | [ ] | C | File d'attente (queue) : simulation d'un guichet de banque |
 | 059 | [ ] | Python | Liste chaînée : gestion d'une playlist musicale |
