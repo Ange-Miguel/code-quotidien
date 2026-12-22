@@ -68,4 +68,3 @@ public class Main {
         if (!toutBon && args.length > 0) System.exit(1);
     }
 }
-

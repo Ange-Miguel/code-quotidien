@@ -17,3 +17,18 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+=SOMME(A1:A10)*(B2+C2)         → équilibrée ✔
+{ a[i] = (b + c) * d; }        → équilibrée ✔
+((2 + 3) * [4 - 1]             → ERREUR : « ( » ouvert en position 1 n'est jamais fermé
+      ((2 + 3) * [4 - 1]
+      ^
+f(x) = [x + 1)                 → ERREUR : « ) » en position 14 ne correspond pas à « [ » ouvert en position 8
+      f(x) = [x + 1)
+                   ^
+=SI(A1>10;"ok (bon";"non")     → équilibrée ✔
+a + b)                         → ERREUR : « ) » en position 6 ferme quelque chose qui n'est pas ouvert
+      a + b)
+           ^
+```
