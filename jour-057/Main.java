@@ -15,3 +15,6 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 
+public class Main {
+    record Ouvrant(char symbole, int position) {}
+
