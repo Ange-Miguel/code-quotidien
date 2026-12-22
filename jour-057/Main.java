@@ -18,3 +18,5 @@ import java.util.Map;
 public class Main {
     record Ouvrant(char symbole, int position) {}
 
+    static final Map<Character, Character> PAIRES = Map.of(')', '(', ']', '[', '}', '{');
+
