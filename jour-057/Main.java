@@ -51,3 +51,21 @@ public class Main {
         return "\n      " + " ".repeat(Integer.parseInt(m.group(1)) - 1) + "^";
     }
 
+    public static void main(String[] args) {
+        String[] formules = args.length > 0 ? args : new String[]{
+                "=SOMME(A1:A10)*(B2+C2)", "{ a[i] = (b + c) * d; }", "((2 + 3) * [4 - 1]",
+                "f(x) = [x + 1)", "=SI(A1>10;\"ok (bon\";\"non\")", "a + b)"};
+        boolean toutBon = true;
+        for (String f : formules) {
+            String erreur = verifier(f);
+            System.out.printf("%-30s → %s%n", f, erreur == null ? "équilibrée ✔" : "ERREUR : " + erreur);
+            if (erreur != null) {
+                toutBon = false;
+                String s = souligner(f, erreur);
+                if (!s.isEmpty()) System.out.println("      " + f + s);
+            }
+        }
+        if (!toutBon && args.length > 0) System.exit(1);
+    }
+}
+
