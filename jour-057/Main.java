@@ -20,3 +20,28 @@ public class Main {
 
     static final Map<Character, Character> PAIRES = Map.of(')', '(', ']', '[', '}', '{');
 
+    static String verifier(String texte) {
+        Deque<Ouvrant> pile = new ArrayDeque<>();
+        boolean dansChaine = false;
+        for (int i = 0; i < texte.length(); i++) {
+            char c = texte.charAt(i);
+            if (c == '"') dansChaine = !dansChaine;
+            if (dansChaine) continue;
+            if (c == '(' || c == '[' || c == '{') {
+                pile.push(new Ouvrant(c, i));
+            } else if (PAIRES.containsKey(c)) {
+                if (pile.isEmpty()) return "« " + c + " » en position " + (i + 1) + " ferme quelque chose qui n'est pas ouvert";
+                Ouvrant o = pile.pop();
+                if (o.symbole() != PAIRES.get(c))
+                    return "« " + c + " » en position " + (i + 1) + " ne correspond pas à « " + o.symbole()
+                            + " » ouvert en position " + (o.position() + 1);
+            }
+        }
+        if (dansChaine) return "guillemet non fermé";
+        if (!pile.isEmpty()) {
+            Ouvrant o = pile.peek();
+            return "« " + o.symbole() + " » ouvert en position " + (o.position() + 1) + " n'est jamais fermé";
+        }
+        return null;
+    }
+
