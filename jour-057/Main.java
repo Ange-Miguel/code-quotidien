@@ -45,3 +45,9 @@ public class Main {
         return null;
     }
 
+    static String souligner(String texte, String erreur) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("position (\\d+)").matcher(erreur);
+        if (!m.find()) return "";
+        return "\n      " + " ".repeat(Integer.parseInt(m.group(1)) - 1) + "^";
+    }
+
