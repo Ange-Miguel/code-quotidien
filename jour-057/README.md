@@ -11,3 +11,9 @@ On parcourt le texte ; chaque symbole ouvrant est empilé avec sa position ; cha
 ## Ce qu'on apprend
 La structure de pile (LIFO) avec ArrayDeque, les records, les correspondances avec une Map et le signalement précis des erreurs.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
