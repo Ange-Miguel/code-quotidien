@@ -72,7 +72,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 055 | [x] | C | Lecture d'un fichier CSV de ventes et total par produit |
 | 056 | [x] | Python | Export d'un rapport de ventes en CSV |
 | 057 | [x] | Java | Pile (stack) : vérifier l'équilibre des parenthèses d'une formule |
-| 058 | [ ] | C | File d'attente (queue) : simulation d'un guichet de banque |
+| 058 | [x] | C | File d'attente (queue) : simulation d'un guichet de banque |
 | 059 | [ ] | Python | Liste chaînée : gestion d'une playlist musicale |
 | 060 | [ ] | Java | Tri à bulles, sélection et insertion comparés |
 | 061 | [ ] | C | Tri rapide (quicksort) sur des prix de produits |

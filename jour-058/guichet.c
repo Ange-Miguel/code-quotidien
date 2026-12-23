@@ -85,4 +85,3 @@ int main(int argc, char *argv[]) {
     for (int g = 1; g <= 4; g++) simuler(g, proba, 6, 8 * 60);
     return 0;
 }
-
