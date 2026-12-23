@@ -30,3 +30,10 @@ static int enfiler(File *f, int minute) {
     return 1;
 }
 
+static int defiler(File *f) {
+    int v = f->arrivees[f->tete];
+    f->tete = (f->tete + 1) % CAPACITE;
+    f->taille--;
+    return v;
+}
+
