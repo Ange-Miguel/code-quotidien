@@ -5,3 +5,6 @@
 ## Le problème
 Une agence de banque ou de mobile money se demande combien de guichets ouvrir pour que les clients n'attendent pas trop, sans payer des agents inutiles.
 
+## La solution
+On simule minute par minute l'arrivée aléatoire des clients (probabilité par minute) dans une file FIFO implémentée par un tableau circulaire. Chaque guichet libre prend le client en tête de file. On mesure l'attente moyenne et maximale et la longueur de file, pour 1, 2 et 3 guichets.
+
