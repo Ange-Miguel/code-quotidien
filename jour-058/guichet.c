@@ -17,3 +17,16 @@
 
 #define CAPACITE 512
 
+typedef struct {
+    int arrivees[CAPACITE];
+    int tete, queue, taille;
+} File;
+
+static int enfiler(File *f, int minute) {
+    if (f->taille == CAPACITE) return 0;
+    f->arrivees[f->queue] = minute;
+    f->queue = (f->queue + 1) % CAPACITE;
+    f->taille++;
+    return 1;
+}
+
