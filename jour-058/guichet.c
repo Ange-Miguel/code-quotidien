@@ -37,3 +37,9 @@ static int defiler(File *f) {
     return v;
 }
 
+static unsigned long graine;
+static double hasard(void) {   /* uniforme dans [0, 1[ */
+    graine = graine * 6364136223846793005UL + 1442695040888963407UL;
+    return (double)(graine >> 11) / 9007199254740992.0;
+}
+
