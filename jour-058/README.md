@@ -11,3 +11,9 @@ On simule minute par minute l'arrivée aléatoire des clients (probabilité par 
 ## Ce qu'on apprend
 La file circulaire (enfiler/défiler en O(1)), la simulation à événements discrets et l'interprétation de résultats de simulation.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o guichet guichet.c -lm
+./guichet
+```
+
