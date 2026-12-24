@@ -45,3 +45,29 @@ class Playlist:
         ref.suiv = n
         self.taille += 1
 
+    def ajouter_fin(self, *args) -> None:
+        n = Noeud(*args)
+        if not self.courant:
+            self.courant, self.taille = n, 1
+        else:
+            self._inserer_apres(self.courant.prec, n)
+
+    def jouer_ensuite(self, *args) -> None:
+        if not self.courant:
+            self.ajouter_fin(*args)
+        else:
+            self._inserer_apres(self.courant, Noeud(*args))
+
+    def supprimer(self, titre: str) -> bool:
+        for n in self:
+            if n.titre.lower() == titre.lower():
+                if self.taille == 1:
+                    self.courant = None
+                else:
+                    n.prec.suiv, n.suiv.prec = n.suiv, n.prec
+                    if n is self.courant:
+                        self.courant = n.suiv
+                self.taille -= 1
+                return True
+        return False
+
