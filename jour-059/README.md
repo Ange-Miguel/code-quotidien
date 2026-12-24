@@ -8,3 +8,6 @@ Une playlist doit permettre d'ajouter un titre à la fin ou juste après le morc
 ## La solution
 Une liste doublement chaînée circulaire : chaque nœud connaît son précédent et son suivant. Insérer ou supprimer devient une opération en temps constant une fois le nœud trouvé. On implémente aussi l'itération (pour … in) et le mélange.
 
+## Ce qu'on apprend
+Les listes chaînées, les pointeurs (références) prev/next, les méthodes spéciales __iter__ et __len__, et le coût des opérations.
+
