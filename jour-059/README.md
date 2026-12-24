@@ -11,3 +11,8 @@ Une liste doublement chaînée circulaire : chaque nœud connaît son précéden
 ## Ce qu'on apprend
 Les listes chaînées, les pointeurs (références) prev/next, les méthodes spéciales __iter__ et __len__, et le coût des opérations.
 
+## Lancer
+```bash
+python3 playlist.py
+```
+
