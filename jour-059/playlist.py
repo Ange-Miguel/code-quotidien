@@ -28,3 +28,20 @@ class Playlist:
         self.courant = None
         self.taille = 0
 
+    def __len__(self):
+        return self.taille
+
+    def __iter__(self):
+        if not self.courant:
+            return
+        n = self.courant
+        for _ in range(self.taille):
+            yield n
+            n = n.suiv
+
+    def _inserer_apres(self, ref: Noeud, n: Noeud) -> None:
+        n.prec, n.suiv = ref, ref.suiv
+        ref.suiv.prec = n
+        ref.suiv = n
+        self.taille += 1
+
