@@ -71,3 +71,18 @@ class Playlist:
                 return True
         return False
 
+    def suivant(self) -> Noeud:
+        self.courant = self.courant.suiv
+        return self.courant
+
+    def precedent(self) -> Noeud:
+        self.courant = self.courant.prec
+        return self.courant
+
+    def melanger(self, rng: random.Random) -> None:
+        morceaux = [(n.titre, n.artiste, n.duree) for n in self]
+        rng.shuffle(morceaux)
+        self.courant, self.taille = None, 0
+        for m in morceaux:
+            self.ajouter_fin(*m)
+
