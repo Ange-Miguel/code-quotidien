@@ -16,3 +16,21 @@ Les listes chaînées, les pointeurs (références) prev/next, les méthodes sp�
 python3 playlist.py
 ```
 
+## Exemple de sortie
+```
+Playlist (4 titres, 14 min 07 s)
+   ▶ Morceau A — Artiste 1 (3:34)
+     Morceau B — Artiste 2 (3:07)
+     Morceau C — Artiste 3 (4:05)
+     Morceau D — Artiste 1 (3:21)
+
+Suivant : Morceau B — Artiste 2 (3:07)
+Ajout de « Morceau E » juste après le titre en cours
+Suivant : Morceau E — Artiste 4 (3:50)
+Précédent : Morceau B — Artiste 2 (3:07)
+Suppression de « Morceau C » : True
+
+Playlist actuelle (4 titres, 13 min 52 s)
+   ▶ Morceau B — Artiste 2 (3:07)
+     Morceau E — Artiste 4 (3:50)
+```
