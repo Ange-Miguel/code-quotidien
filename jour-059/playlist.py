@@ -86,3 +86,34 @@ class Playlist:
         for m in morceaux:
             self.ajouter_fin(*m)
 
+    def afficher(self, titre: str) -> None:
+        total = sum(n.duree for n in self)
+        print(f"{titre} ({len(self)} titres, {total // 60} min {total % 60:02d} s)")
+        for i, n in enumerate(self):
+            print(f"   {'▶' if i == 0 else ' '} {n}")
+
+
+def main() -> int:
+    if len(sys.argv) > 1:
+        print("Ce programme est une démonstration : lancez-le sans argument.", file=sys.stderr)
+        return 1
+    p = Playlist()
+    for m in [("Morceau A", "Artiste 1", 214), ("Morceau B", "Artiste 2", 187),
+              ("Morceau C", "Artiste 3", 245), ("Morceau D", "Artiste 1", 201)]:
+        p.ajouter_fin(*m)
+    p.afficher("Playlist")
+    print("\nSuivant :", p.suivant())
+    p.jouer_ensuite("Morceau E", "Artiste 4", 230)
+    print("Ajout de « Morceau E » juste après le titre en cours")
+    print("Suivant :", p.suivant())
+    print("Précédent :", p.precedent())
+    print("Suppression de « Morceau C » :", p.supprimer("morceau c"))
+    p.afficher("\nPlaylist actuelle")
+    p.melanger(random.Random(59))
+    p.afficher("\nAprès mélange")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
