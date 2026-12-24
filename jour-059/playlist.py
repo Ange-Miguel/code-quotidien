@@ -13,3 +13,18 @@ méthodes spéciales __iter__ et __len__, et le coût des opérations.
 import random
 import sys
 
+
+class Noeud:
+    def __init__(self, titre: str, artiste: str, duree: int):
+        self.titre, self.artiste, self.duree = titre, artiste, duree
+        self.prec = self.suiv = self
+
+    def __str__(self) -> str:
+        return f"{self.titre} — {self.artiste} ({self.duree // 60}:{self.duree % 60:02d})"
+
+
+class Playlist:
+    def __init__(self):
+        self.courant = None
+        self.taille = 0
+
