@@ -52,3 +52,17 @@ public class Main {
         }
     }
 
+    interface Tri { void trier(int[] t); }
+
+    static void mesurer(String nom, Tri tri, int[] donnees) {
+        int[] copie = donnees.clone();
+        int[] reference = donnees.clone();
+        Arrays.sort(reference);
+        comparaisons = echanges = 0;
+        long t0 = System.nanoTime();
+        tri.trier(copie);
+        long duree = System.nanoTime() - t0;
+        if (!Arrays.equals(copie, reference)) throw new IllegalStateException(nom + " : tri incorrect");
+        System.out.printf("   %-10s %,12d comparaisons %,12d échanges %8.2f ms%n", nom, comparaisons, echanges, duree / 1e6);
+    }
+
