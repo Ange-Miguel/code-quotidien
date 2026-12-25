@@ -40,3 +40,15 @@ public class Main {
         }
     }
 
+    static void insertion(int[] t) {
+        for (int i = 1; i < t.length; i++) {
+            int cle = t[i], j = i - 1;
+            while (j >= 0) {
+                comparaisons++;
+                if (t[j] <= cle) break;
+                t[j + 1] = t[j]; echanges++; j--;
+            }
+            t[j + 1] = cle;
+        }
+    }
+
