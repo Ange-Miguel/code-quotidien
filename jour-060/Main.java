@@ -66,3 +66,33 @@ public class Main {
         System.out.printf("   %-10s %,12d comparaisons %,12d échanges %8.2f ms%n", nom, comparaisons, echanges, duree / 1e6);
     }
 
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        int n = 3000;
+        if (args.length == 1) {
+            try {
+                n = Integer.parseInt(args[0]);
+                if (n < 10 || n > 50_000) throw new NumberFormatException();
+            } catch (NumberFormatException e) {
+                System.err.println("Usage : java Main [taille entre 10 et 50000]");
+                System.exit(1);
+            }
+        }
+        Random r = new Random(60);
+        int[] aleatoire = r.ints(n, 0, 100_000).toArray();
+        int[] presqueTrie = aleatoire.clone();
+        Arrays.sort(presqueTrie);
+        for (int k = 0; k < n / 100; k++) echanger(presqueTrie, r.nextInt(n), r.nextInt(n));
+        int[] inverse = Arrays.stream(presqueTrie).map(x -> -x).sorted().map(x -> -x).toArray();
+
+        String[] noms = {"aléatoires", "presque triées", "inversées"};
+        int[][] jeux = {aleatoire, presqueTrie, inverse};
+        for (int i = 0; i < 3; i++) {
+            System.out.printf("%,d données %s :%n", n, noms[i]);
+            mesurer("Bulles", Main::bulles, jeux[i]);
+            mesurer("Sélection", Main::selection, jeux[i]);
+            mesurer("Insertion", Main::insertion, jeux[i]);
+        }
+    }
+}
+
