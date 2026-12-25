@@ -17,3 +17,18 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+3 000 données aléatoires :
+   Bulles        4 498 290 comparaisons    2 280 197 échanges    13,76 ms
+   Sélection     4 498 500 comparaisons        2 989 échanges    10,73 ms
+   Insertion     2 283 183 comparaisons    2 280 197 échanges     7,43 ms
+3 000 données presque triées :
+   Bulles        4 384 019 comparaisons       64 061 échanges     9,18 ms
+   Sélection     4 498 500 comparaisons           31 échanges     2,85 ms
+   Insertion        67 060 comparaisons       64 061 échanges     0,13 ms
+3 000 données inversées :
+   Bulles        4 498 500 comparaisons    4 498 468 échanges     6,35 ms
+   Sélection     4 498 500 comparaisons        1 520 échanges     2,04 ms
+   Insertion     4 498 500 comparaisons    4 498 468 échanges     9,68 ms
+```
