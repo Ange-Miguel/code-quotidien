@@ -16,3 +16,8 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Random;
 
+public class Main {
+    static long comparaisons, echanges;
+
+    static void echanger(int[] t, int i, int j) { int x = t[i]; t[i] = t[j]; t[j] = x; echanges++; }
+
