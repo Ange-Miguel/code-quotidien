@@ -11,3 +11,9 @@ On implémente les trois tris en comptant les comparaisons et les échanges, on 
 ## Ce qu'on apprend
 Les algorithmes de tri en O(n²), la mesure expérimentale de la complexité, les cas favorables et défavorables, et la vérification d'un tri.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
