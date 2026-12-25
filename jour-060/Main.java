@@ -21,3 +21,22 @@ public class Main {
 
     static void echanger(int[] t, int i, int j) { int x = t[i]; t[i] = t[j]; t[j] = x; echanges++; }
 
+    static void bulles(int[] t) {
+        for (int fin = t.length - 1; fin > 0; fin--) {
+            boolean echange = false;
+            for (int i = 0; i < fin; i++) {
+                comparaisons++;
+                if (t[i] > t[i + 1]) { echanger(t, i, i + 1); echange = true; }
+            }
+            if (!echange) return;   // déjà trié : on s'arrête
+        }
+    }
+
+    static void selection(int[] t) {
+        for (int i = 0; i < t.length - 1; i++) {
+            int min = i;
+            for (int j = i + 1; j < t.length; j++) { comparaisons++; if (t[j] < t[min]) min = j; }
+            if (min != i) echanger(t, i, min);
+        }
+    }
+
