@@ -8,3 +8,6 @@ Trier des milliers de prix (catalogue, comparateur) avec un tri en O(n²) devien
 ## La solution
 On choisit un pivot (médiane de trois pour éviter le pire cas sur des données déjà triées), on partitionne le tableau (schéma de Hoare) en plus petits / plus grands que le pivot, puis on trie récursivement chaque partie, en récursant d'abord sur la plus petite pour limiter la pile. On compare le temps avec le qsort de la bibliothèque standard.
 
+## Ce qu'on apprend
+La stratégie « diviser pour régner », la partition de Hoare, le choix du pivot, la profondeur de récursion et la mesure de temps.
+
