@@ -16,3 +16,13 @@
 #include <stdlib.h>
 #include <time.h>
 
+static void echanger(long *a, long *b) { long t = *a; *a = *b; *b = t; }
+
+static long mediane_de_trois(long *t, long g, long d) {
+    long m = g + (d - g) / 2;
+    if (t[m] < t[g]) echanger(&t[m], &t[g]);
+    if (t[d] < t[g]) echanger(&t[d], &t[g]);
+    if (t[d] < t[m]) echanger(&t[d], &t[m]);
+    return t[m];
+}
+
