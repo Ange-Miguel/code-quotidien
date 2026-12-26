@@ -46,3 +46,9 @@ static int comparer(const void *a, const void *b) {
     return (x > y) - (x < y);
 }
 
+static double secondes(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
