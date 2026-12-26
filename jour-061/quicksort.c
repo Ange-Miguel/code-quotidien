@@ -52,3 +52,24 @@ static double secondes(void) {
     return (double)ts.tv_sec + ts.tv_nsec / 1e9;
 }
 
+int main(int argc, char *argv[]) {
+    long n = 1000000;
+    if (argc == 2) {
+        char *fin;
+        n = strtol(argv[1], &fin, 10);
+        if (*fin || n < 10 || n > 50000000) {
+            fprintf(stderr, "Usage : %s [nombre de prix 10..50000000]\n", argv[0]);
+            return 1;
+        }
+    }
+    long *a = malloc((size_t)n * sizeof *a), *b = malloc((size_t)n * sizeof *b);
+    if (!a || !b) { fprintf(stderr, "Mémoire insuffisante\n"); return 2; }
+    srand(61);
+    for (long i = 0; i < n; i++) a[i] = b[i] = 100 + (rand() % 200000) * 5L;   /* prix en FCFA */
+
+    double t0 = secondes();
+    tri_rapide(a, 0, n - 1);
+    double t1 = secondes();
+    qsort(b, (size_t)n, sizeof *b, comparer);
+    double t2 = secondes();
+
