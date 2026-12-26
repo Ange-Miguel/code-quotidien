@@ -11,3 +11,9 @@ On choisit un pivot (médiane de trois pour éviter le pire cas sur des données
 ## Ce qu'on apprend
 La stratégie « diviser pour régner », la partition de Hoare, le choix du pivot, la profondeur de récursion et la mesure de temps.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o quicksort quicksort.c -lm
+./quicksort
+```
+
