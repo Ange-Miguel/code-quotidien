@@ -26,3 +26,23 @@ static long mediane_de_trois(long *t, long g, long d) {
     return t[m];
 }
 
+static void tri_rapide(long *t, long g, long d) {
+    while (g < d) {
+        long pivot = mediane_de_trois(t, g, d);
+        long i = g - 1, j = d + 1;
+        for (;;) {                                  /* partition de Hoare */
+            do i++; while (t[i] < pivot);
+            do j--; while (t[j] > pivot);
+            if (i >= j) break;
+            echanger(&t[i], &t[j]);
+        }
+        if (j - g < d - j) { tri_rapide(t, g, j); g = j + 1; }   /* plus petite partie d'abord */
+        else { tri_rapide(t, j + 1, d); d = j; }
+    }
+}
+
+static int comparer(const void *a, const void *b) {
+    long x = *(const long *)a, y = *(const long *)b;
+    return (x > y) - (x < y);
+}
+
