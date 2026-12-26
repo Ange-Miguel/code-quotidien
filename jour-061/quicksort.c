@@ -73,3 +73,17 @@ int main(int argc, char *argv[]) {
     qsort(b, (size_t)n, sizeof *b, comparer);
     double t2 = secondes();
 
+    for (long i = 0; i < n; i++)
+        if (a[i] != b[i]) { fprintf(stderr, "Erreur de tri à l'indice %ld\n", i); return 3; }
+    printf("%ld prix triés\n", n);
+    printf("  Notre tri rapide : %.3f s\n  qsort standard   : %.3f s\n", t1 - t0, t2 - t1);
+    printf("  Moins cher : %ld FCFA | plus cher : %ld FCFA | médian : %ld FCFA\n", a[0], a[n - 1], a[n / 2]);
+
+    t0 = secondes();
+    tri_rapide(a, 0, n - 1);                    /* données déjà triées : pas de pire cas */
+    printf("  Tri d'un tableau déjà trié : %.3f s (grâce à la médiane de trois)\n", secondes() - t0);
+    free(a);
+    free(b);
+    return 0;
+}
+
