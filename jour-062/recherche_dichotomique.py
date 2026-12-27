@@ -55,3 +55,21 @@ def dernier_inferieur_ou_egal(t: list, x) -> int:
             haut = milieu
     return bas - 1
 
+
+def main() -> int:
+    rng = random.Random(62)
+    prix = sorted(rng.randrange(500, 500_000, 50) for _ in range(100_000))
+    if len(sys.argv) == 3:
+        try:
+            mini, maxi = int(sys.argv[1]), int(sys.argv[2])
+            if mini > maxi:
+                raise ValueError
+        except ValueError:
+            print("Usage : python3 recherche_dichotomique.py <prix min> <prix max>", file=sys.stderr)
+            return 1
+    elif len(sys.argv) == 1:
+        mini, maxi = 15_000, 15_500
+    else:
+        print("Usage : python3 recherche_dichotomique.py [<prix min> <prix max>]", file=sys.stderr)
+        return 1
+
