@@ -73,3 +73,13 @@ def main() -> int:
         print("Usage : python3 recherche_dichotomique.py [<prix min> <prix max>]", file=sys.stderr)
         return 1
 
+    print(f"Catalogue de {len(prix):,} prix triés".replace(",", " "))
+    for cible in (prix[31_415], 123_457, prix[-1]):
+        print(f"Recherche de {cible} FCFA :")
+        i = chercher(prix, cible)
+        assert (i >= 0) == (cible in prix)
+
+    a, b = premier_superieur_ou_egal(prix, mini), dernier_inferieur_ou_egal(prix, maxi)
+    assert a == bisect.bisect_left(prix, mini) and b == bisect.bisect_right(prix, maxi) - 1
+    print(f"\nProduits entre {mini} et {maxi} FCFA : {max(0, b - a + 1)} (indices {a} à {b})")
+
