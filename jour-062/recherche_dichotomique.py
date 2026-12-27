@@ -83,3 +83,17 @@ def main() -> int:
     assert a == bisect.bisect_left(prix, mini) and b == bisect.bisect_right(prix, maxi) - 1
     print(f"\nProduits entre {mini} et {maxi} FCFA : {max(0, b - a + 1)} (indices {a} à {b})")
 
+    t0 = time.perf_counter()
+    for _ in range(200):
+        premier_superieur_ou_egal(prix, rng.randrange(500, 500_000))
+    t1 = time.perf_counter()
+    for _ in range(200):
+        next((i for i, p in enumerate(prix) if p >= rng.randrange(500, 500_000)), None)
+    t2 = time.perf_counter()
+    print(f"200 recherches : dichotomique {1000 * (t1 - t0):.2f} ms | linéaire {1000 * (t2 - t1):.0f} ms")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
