@@ -11,3 +11,8 @@ La recherche dichotomique coupe l'intervalle en deux à chaque comparaison : 17 
 ## Ce qu'on apprend
 La recherche dichotomique et ses pièges (bornes, boucle infinie), les variantes lower/upper bound et le module bisect.
 
+## Lancer
+```bash
+python3 recherche_dichotomique.py
+```
+
