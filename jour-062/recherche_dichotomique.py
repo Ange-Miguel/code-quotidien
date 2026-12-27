@@ -33,3 +33,25 @@ def chercher(t: list, x) -> int:
     print(f"   absent (vérifié en {etapes} étape(s))")
     return -1
 
+
+def premier_superieur_ou_egal(t: list, x) -> int:
+    bas, haut = 0, len(t)
+    while bas < haut:
+        milieu = (bas + haut) // 2
+        if t[milieu] < x:
+            bas = milieu + 1
+        else:
+            haut = milieu
+    return bas
+
+
+def dernier_inferieur_ou_egal(t: list, x) -> int:
+    bas, haut = 0, len(t)
+    while bas < haut:
+        milieu = (bas + haut) // 2
+        if t[milieu] <= x:
+            bas = milieu + 1
+        else:
+            haut = milieu
+    return bas - 1
+
