@@ -16,3 +16,16 @@ La recherche dichotomique et ses pièges (bornes, boucle infinie), les variantes
 python3 recherche_dichotomique.py
 ```
 
+## Exemple de sortie
+```
+Catalogue de 100 000 prix triés
+Recherche de 157500 FCFA :
+   trouvé en 12 étape(s)
+Recherche de 123457 FCFA :
+   absent (vérifié en 17 étape(s))
+Recherche de 499950 FCFA :
+   trouvé en 15 étape(s)
+
+Produits entre 15000 et 15500 FCFA : 108 (indices 2909 à 3016)
+200 recherches : dichotomique 0.42 ms | linéaire 15 ms
+```

@@ -76,7 +76,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 059 | [x] | Python | Liste chaînée : gestion d'une playlist musicale |
 | 060 | [x] | Java | Tri à bulles, sélection et insertion comparés |
 | 061 | [x] | C | Tri rapide (quicksort) sur des prix de produits |
-| 062 | [ ] | Python | Recherche dichotomique dans un catalogue trié |
+| 062 | [x] | Python | Recherche dichotomique dans un catalogue trié |
 | 063 | [ ] | Java | Table de hachage : dictionnaire français → anglais |
 | 064 | [ ] | C | Arbre binaire de recherche : annuaire de numéros |
 | 065 | [ ] | Python | Gestion de bibliothèque : emprunts et retours de livres |
