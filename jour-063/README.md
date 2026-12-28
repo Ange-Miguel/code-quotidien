@@ -11,3 +11,9 @@ On écrit notre propre table de hachage : une fonction de hachage (polynomiale, 
 ## Ce qu'on apprend
 Le hachage, les collisions, le facteur de charge, le redimensionnement et les classes génériques en Java.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
