@@ -17,3 +17,15 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+Insertion de 20 mots :
+   (redimensionnement : 4 → 8 cases)
+   (redimensionnement : 8 → 16 cases)
+   (redimensionnement : 16 → 32 cases)
+   20 mots, 32 cases (17 vides), chaîne la plus longue : 2
+capteur      → sensor
+livraison    → delivery
+réseau       → network
+zemidjan     → (absent du dictionnaire)
+```
