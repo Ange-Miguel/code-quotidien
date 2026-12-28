@@ -14,3 +14,12 @@
 import java.util.LinkedList;
 import java.util.Locale;
 
+public class Main {
+    static class TableHachage<V> {
+        private record Entree<V>(String cle, V valeur) {}
+        private LinkedList<Entree<V>>[] cases;
+        private int taille, collisions;
+
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        TableHachage(int capacite) { cases = new LinkedList[capacite]; }
+
