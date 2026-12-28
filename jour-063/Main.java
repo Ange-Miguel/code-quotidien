@@ -1,0 +1,16 @@
+/*
+ * Jour 063 — Table de hachage : dictionnaire français → anglais
+ *
+ * Problème : comment un dictionnaire, un cache ou un annuaire retrouve-t-il un
+ * mot parmi des millions en temps quasi constant ? Grâce aux tables de
+ * hachage, qu'on utilise tous les jours avec HashMap sans les connaître.
+ * Solution : on écrit notre propre table de hachage : une fonction de hachage
+ * (polynomiale, comme String.hashCode) transforme le mot en indice de case ;
+ * les collisions sont gérées par chaînage (liste dans chaque case) ; quand le
+ * taux de remplissage dépasse 0,75, on double la taille et on redistribue.
+ * On apprend : le hachage, les collisions, le facteur de charge, le
+ * redimensionnement et les classes génériques en Java.
+ */
+import java.util.LinkedList;
+import java.util.Locale;
+
