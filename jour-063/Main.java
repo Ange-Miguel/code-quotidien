@@ -45,3 +45,23 @@ public class Main {
             return null;
         }
 
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        private void redimensionner() {
+            LinkedList<Entree<V>>[] anciennes = cases;
+            cases = new LinkedList[anciennes.length * 2];
+            System.out.printf("   (redimensionnement : %d → %d cases)%n", anciennes.length, cases.length);
+            taille = 0;
+            collisions = 0;
+            for (LinkedList<Entree<V>> l : anciennes) if (l != null) for (Entree<V> e : l) mettre(e.cle(), e.valeur());
+        }
+
+        String statistiques() {
+            int vides = 0, plusLongue = 0;
+            for (LinkedList<Entree<V>> l : cases) {
+                if (l == null) vides++;
+                else plusLongue = Math.max(plusLongue, l.size());
+            }
+            return String.format("%d mots, %d cases (%d vides), chaîne la plus longue : %d", taille, cases.length, vides, plusLongue);
+        }
+    }
+
