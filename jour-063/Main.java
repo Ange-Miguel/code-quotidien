@@ -65,3 +65,27 @@ public class Main {
         }
     }
 
+    static final String[][] MOTS = {
+            {"bonjour", "hello"}, {"merci", "thank you"}, {"marché", "market"}, {"ordinateur", "computer"},
+            {"capteur", "sensor"}, {"batterie", "battery"}, {"tension", "voltage"}, {"courant", "current"},
+            {"carte", "board"}, {"logiciel", "software"}, {"réseau", "network"}, {"mémoire", "memory"},
+            {"école", "school"}, {"étudiant", "student"}, {"prix", "price"}, {"livraison", "delivery"},
+            {"commande", "order"}, {"maison", "house"}, {"lumière", "light"}, {"eau", "water"}};
+
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        TableHachage<String> dico = new TableHachage<>(4);
+        System.out.println("Insertion de " + MOTS.length + " mots :");
+        for (String[] m : MOTS) dico.mettre(m[0], m[1]);
+        System.out.println("   " + dico.statistiques());
+        String[] recherches = args.length > 0 ? args : new String[]{"capteur", "livraison", "réseau", "zemidjan"};
+        boolean introuvable = false;
+        for (String mot : recherches) {
+            String t = dico.obtenir(mot.toLowerCase(Locale.ROOT));
+            System.out.printf("%-12s → %s%n", mot, t == null ? "(absent du dictionnaire)" : t);
+            introuvable |= t == null;
+        }
+        if (introuvable && args.length > 0) System.exit(1);
+    }
+}
+
