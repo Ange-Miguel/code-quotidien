@@ -23,3 +23,19 @@ public class Main {
         @SuppressWarnings({"unchecked", "rawtypes"})
         TableHachage(int capacite) { cases = new LinkedList[capacite]; }
 
+        private int indice(String cle, int capacite) {
+            int h = 0;
+            for (char c : cle.toCharArray()) h = 31 * h + c;   // hachage polynomial
+            return Math.floorMod(h, capacite);
+        }
+
+        void mettre(String cle, V valeur) {
+            if (taille + 1 > cases.length * 0.75) redimensionner();
+            int i = indice(cle, cases.length);
+            if (cases[i] == null) cases[i] = new LinkedList<>();
+            else if (cases[i].removeIf(e -> e.cle().equals(cle))) taille--;
+            else collisions++;
+            cases[i].add(new Entree<>(cle, valeur));
+            taille++;
+        }
+
