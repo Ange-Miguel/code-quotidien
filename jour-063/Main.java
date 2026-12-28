@@ -39,3 +39,9 @@ public class Main {
             taille++;
         }
 
+        V obtenir(String cle) {
+            LinkedList<Entree<V>> l = cases[indice(cle, cases.length)];
+            if (l != null) for (Entree<V> e : l) if (e.cle().equals(cle)) return e.valeur();
+            return null;
+        }
+
