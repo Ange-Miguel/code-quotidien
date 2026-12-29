@@ -67,3 +67,10 @@ static int supprimer(Noeud **racine, const char *nom) {
     return 1;
 }
 
+static void lister(const Noeud *r) {
+    if (!r) return;
+    lister(r->gauche);
+    printf("  %-20s %s\n", r->nom, r->numero);
+    lister(r->droite);
+}
+
