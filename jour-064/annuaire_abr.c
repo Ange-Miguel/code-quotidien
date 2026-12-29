@@ -16,3 +16,23 @@
 #include <string.h>
 #include <strings.h>
 
+typedef struct Noeud {
+    char nom[40];
+    char numero[24];
+    struct Noeud *gauche, *droite;
+} Noeud;
+
+static int inserer(Noeud **racine, const char *nom, const char *numero) {
+    while (*racine) {
+        int c = strcasecmp(nom, (*racine)->nom);
+        if (c == 0) { snprintf((*racine)->numero, sizeof (*racine)->numero, "%s", numero); return 0; }
+        racine = c < 0 ? &(*racine)->gauche : &(*racine)->droite;
+    }
+    Noeud *n = calloc(1, sizeof *n);
+    if (!n) return -1;
+    snprintf(n->nom, sizeof n->nom, "%s", nom);
+    snprintf(n->numero, sizeof n->numero, "%s", numero);
+    *racine = n;
+    return 1;
+}
+
