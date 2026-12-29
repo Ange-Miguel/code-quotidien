@@ -36,3 +36,34 @@ static int inserer(Noeud **racine, const char *nom, const char *numero) {
     return 1;
 }
 
+static Noeud *chercher(Noeud *r, const char *nom, int *etapes) {
+    *etapes = 0;
+    while (r) {
+        (*etapes)++;
+        int c = strcasecmp(nom, r->nom);
+        if (c == 0) return r;
+        r = c < 0 ? r->gauche : r->droite;
+    }
+    return NULL;
+}
+
+static int supprimer(Noeud **racine, const char *nom) {
+    while (*racine && strcasecmp(nom, (*racine)->nom) != 0)
+        racine = strcasecmp(nom, (*racine)->nom) < 0 ? &(*racine)->gauche : &(*racine)->droite;
+    Noeud *n = *racine;
+    if (!n) return 0;
+    if (n->gauche && n->droite) {                  /* 2 enfants : remplacer par le successeur */
+        Noeud **s = &n->droite;
+        while ((*s)->gauche) s = &(*s)->gauche;
+        Noeud *succ = *s;
+        memcpy(n->nom, succ->nom, sizeof n->nom);
+        memcpy(n->numero, succ->numero, sizeof n->numero);
+        *s = succ->droite;
+        free(succ);
+    } else {                                       /* 0 ou 1 enfant */
+        *racine = n->gauche ? n->gauche : n->droite;
+        free(n);
+    }
+    return 1;
+}
+
