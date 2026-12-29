@@ -87,3 +87,31 @@ static void liberer(Noeud *r) {
     free(r);
 }
 
+int main(int argc, char *argv[]) {
+    Noeud *annuaire = NULL;
+    const char *contacts[][2] = {
+        {"Mensah", "+229 01 61 22 33 44"}, {"Adjovi", "+229 01 97 33 44 55"}, {"Zinsou", "+229 01 66 00 11 22"},
+        {"Houngbo", "+229 01 95 10 20 30"}, {"Dossou", "+229 01 90 00 00 01"}, {"Tchibozo", "+229 01 51 77 88 99"},
+        {"Agossa", "+229 01 64 12 12 12"}, {"Kpade", "+229 01 69 45 45 45"}};
+    for (size_t i = 0; i < sizeof contacts / sizeof contacts[0]; i++)
+        inserer(&annuaire, contacts[i][0], contacts[i][1]);
+    printf("Annuaire (ordre alphabétique, hauteur de l'arbre : %d) :\n", hauteur(annuaire));
+    lister(annuaire);
+
+    const char *demo[] = {"houngbo", "Kpade", "Sossou"};
+    int nb = argc > 1 ? argc - 1 : 3, introuvable = 0;
+    for (int i = 0; i < nb; i++) {
+        const char *nom = argc > 1 ? argv[i + 1] : demo[i];
+        int etapes;
+        Noeud *n = chercher(annuaire, nom, &etapes);
+        if (n) printf("Recherche %-10s → %s (%d étape(s))\n", nom, n->numero, etapes);
+        else { printf("Recherche %-10s → introuvable (%d étape(s))\n", nom, etapes); introuvable = 1; }
+    }
+    if (argc == 1) {
+        printf("\nSuppression de Mensah (racine, 2 enfants) : %s\n", supprimer(&annuaire, "Mensah") ? "ok" : "absent");
+        lister(annuaire);
+    }
+    liberer(annuaire);
+    return argc > 1 && introuvable ? 1 : 0;
+}
+
