@@ -2,3 +2,6 @@
 
 **Langue :** C
 
+## Le problème
+Un annuaire doit permettre d'ajouter, chercher et supprimer des contacts rapidement, et de les lister dans l'ordre alphabétique, sans trier toute la liste à chaque ajout.
+
