@@ -11,3 +11,9 @@ Un arbre binaire de recherche (ABR) : pour chaque nœud, les noms plus petits so
 ## Ce qu'on apprend
 L'allocation dynamique (malloc/free), les pointeurs de pointeurs, la récursivité sur les arbres et la libération de la mémoire.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o annuaire_abr annuaire_abr.c -lm
+./annuaire_abr
+```
+
