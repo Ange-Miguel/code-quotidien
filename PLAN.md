@@ -78,7 +78,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 061 | [x] | C | Tri rapide (quicksort) sur des prix de produits |
 | 062 | [x] | Python | Recherche dichotomique dans un catalogue trié |
 | 063 | [x] | Java | Table de hachage : dictionnaire français → anglais |
-| 064 | [ ] | C | Arbre binaire de recherche : annuaire de numéros |
+| 064 | [x] | C | Arbre binaire de recherche : annuaire de numéros |
 | 065 | [ ] | Python | Gestion de bibliothèque : emprunts et retours de livres |
 | 066 | [ ] | Java | Système de réservation de places de bus |
 | 067 | [ ] | C | Gestion des notes d'étudiants avec bulletin |

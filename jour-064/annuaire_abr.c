@@ -114,4 +114,3 @@ int main(int argc, char *argv[]) {
     liberer(annuaire);
     return argc > 1 && introuvable ? 1 : 0;
 }
-
