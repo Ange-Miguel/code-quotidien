@@ -8,3 +8,6 @@ Un annuaire doit permettre d'ajouter, chercher et supprimer des contacts rapidem
 ## La solution
 Un arbre binaire de recherche (ABR) : pour chaque nœud, les noms plus petits sont à gauche, les plus grands à droite. Recherche et insertion descendent l'arbre ; le parcours infixe (gauche, nœud, droite) donne l'ordre alphabétique. La suppression gère les trois cas (0, 1 ou 2 enfants).
 
+## Ce qu'on apprend
+L'allocation dynamique (malloc/free), les pointeurs de pointeurs, la récursivité sur les arbres et la libération de la mémoire.
+
