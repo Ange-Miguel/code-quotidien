@@ -74,3 +74,16 @@ static void lister(const Noeud *r) {
     lister(r->droite);
 }
 
+static int hauteur(const Noeud *r) {
+    if (!r) return 0;
+    int g = hauteur(r->gauche), d = hauteur(r->droite);
+    return 1 + (g > d ? g : d);
+}
+
+static void liberer(Noeud *r) {
+    if (!r) return;
+    liberer(r->gauche);
+    liberer(r->droite);
+    free(r);
+}
+
