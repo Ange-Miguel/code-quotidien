@@ -1,0 +1,17 @@
+"""Jour 065 — Gestion de bibliothèque : emprunts et retours de livres
+
+Problème : une bibliothèque de quartier, d'association ou de département
+prête des livres sur papier ; on perd la trace de qui a quoi et des retards.
+Solution : trois classes (Livre, Membre, Bibliotheque). Les règles métier sont
+dans les méthodes : 3 emprunts maximum par membre, 14 jours de prêt, pas
+d'emprunt si le membre a un retard, file de réservation quand le livre est
+déjà sorti, pénalité de 50 FCFA par jour de retard. Des exceptions dédiées
+expliquent chaque refus.
+On apprend : la programmation orientée objet, les exceptions personnalisées,
+les files de réservation (deque) et l'encapsulation des règles de gestion.
+"""
+import sys
+from collections import deque
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+
