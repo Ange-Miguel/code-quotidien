@@ -23,3 +23,19 @@ PENALITE_JOUR = 50
 class RefusEmprunt(Exception):
     pass
 
+
+@dataclass
+class Livre:
+    code: str
+    titre: str
+    emprunteur: "Membre | None" = None
+    retour_prevu: date | None = None
+    reservations: deque = field(default_factory=deque)
+
+
+@dataclass
+class Membre:
+    nom: str
+    livres: list = field(default_factory=list)
+    penalites: int = 0
+
