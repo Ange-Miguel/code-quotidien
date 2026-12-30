@@ -39,3 +39,11 @@ class Membre:
     livres: list = field(default_factory=list)
     penalites: int = 0
 
+
+class Bibliotheque:
+    def __init__(self):
+        self.livres: dict[str, Livre] = {}
+
+    def ajouter(self, code: str, titre: str) -> None:
+        self.livres[code] = Livre(code, titre)
+
