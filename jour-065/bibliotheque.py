@@ -47,3 +47,31 @@ class Bibliotheque:
     def ajouter(self, code: str, titre: str) -> None:
         self.livres[code] = Livre(code, titre)
 
+    def emprunter(self, membre: Membre, code: str, jour: date) -> None:
+        livre = self.livres.get(code)
+        if livre is None:
+            raise RefusEmprunt("livre inconnu")
+        if any(l.retour_prevu < jour for l in membre.livres):
+            raise RefusEmprunt("retard en cours, rendez d'abord vos livres")
+        if len(membre.livres) >= MAX_EMPRUNTS:
+            raise RefusEmprunt(f"maximum {MAX_EMPRUNTS} livres")
+        if livre.emprunteur:
+            if membre not in livre.reservations:
+                livre.reservations.append(membre)
+            raise RefusEmprunt(f"déjà emprunté → réservé ({len(livre.reservations)} en attente)")
+        if livre.reservations and livre.reservations[0] is not membre:
+            raise RefusEmprunt(f"réservé pour {livre.reservations[0].nom}")
+        if livre.reservations:
+            livre.reservations.popleft()
+        livre.emprunteur, livre.retour_prevu = membre, jour + DUREE_PRET
+        membre.livres.append(livre)
+
+    def rendre(self, code: str, jour: date) -> int:
+        livre = self.livres[code]
+        membre = livre.emprunteur
+        retard = max(0, (jour - livre.retour_prevu).days)
+        membre.penalites += retard * PENALITE_JOUR
+        membre.livres.remove(livre)
+        livre.emprunteur = livre.retour_prevu = None
+        return retard
+
