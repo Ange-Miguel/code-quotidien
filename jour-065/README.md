@@ -11,3 +11,8 @@ Trois classes (Livre, Membre, Bibliotheque). Les règles métier sont dans les m
 ## Ce qu'on apprend
 La programmation orientée objet, les exceptions personnalisées, les files de réservation (deque) et l'encapsulation des règles de gestion.
 
+## Lancer
+```bash
+python3 bibliotheque.py
+```
+
