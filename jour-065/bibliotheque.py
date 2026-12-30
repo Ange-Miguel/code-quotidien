@@ -15,3 +15,11 @@ from collections import deque
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
+DUREE_PRET = timedelta(days=14)
+MAX_EMPRUNTS = 3
+PENALITE_JOUR = 50
+
+
+class RefusEmprunt(Exception):
+    pass
+
