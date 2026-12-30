@@ -75,3 +75,40 @@ class Bibliotheque:
         livre.emprunteur = livre.retour_prevu = None
         return retard
 
+
+def action(texte: str, f, *args) -> None:
+    try:
+        r = f(*args)
+        print(f"✔ {texte}" + (f" (retard {r} j)" if r else ""))
+    except RefusEmprunt as e:
+        print(f"✘ {texte} : {e}")
+
+
+def main() -> int:
+    if len(sys.argv) > 1:
+        print("Ce programme est une démonstration : lancez-le sans argument.", file=sys.stderr)
+        return 1
+    b = Bibliotheque()
+    for code, titre in [("L1", "Le Langage C"), ("L2", "Électronique pour les nuls"),
+                        ("L3", "Une si longue lettre"), ("L4", "L'Enfant noir")]:
+        b.ajouter(code, titre)
+    awa, kofi = Membre("Awa"), Membre("Kofi")
+    j = date(2026, 10, 1)
+    action("Awa emprunte L1", b.emprunter, awa, "L1", j)
+    action("Kofi emprunte L1", b.emprunter, kofi, "L1", j)
+    action("Awa emprunte L2", b.emprunter, awa, "L2", j)
+    action("Awa emprunte L3", b.emprunter, awa, "L3", j)
+    action("Awa emprunte L4", b.emprunter, awa, "L4", j)
+    action("Awa rend L1 le 20/10", b.rendre, "L1", date(2026, 10, 20))
+    action("Awa emprunte L4 le 20/10", b.emprunter, awa, "L4", date(2026, 10, 20))
+    action("Kofi emprunte L1 (sa réservation)", b.emprunter, kofi, "L1", date(2026, 10, 20))
+    print(f"\nPénalités d'Awa : {awa.penalites} FCFA")
+    for l in b.livres.values():
+        etat = f"chez {l.emprunteur.nom} jusqu'au {l.retour_prevu}" if l.emprunteur else "disponible"
+        print(f"   {l.code} {l.titre:28} {etat}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
