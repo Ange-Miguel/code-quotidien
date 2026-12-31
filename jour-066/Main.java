@@ -23,3 +23,20 @@ public class Main {
 
         Voyage(String trajet, int rangees) { this.trajet = trajet; sieges = new String[rangees][4]; }
 
+        synchronized Optional<String> reserver(String passager, int rangee, int colonne) {
+            if (rangee < 0 || rangee >= sieges.length || colonne < 0 || colonne > 3 || sieges[rangee][colonne] != null)
+                return Optional.empty();
+            String code = String.format("%s-%03d", trajet.substring(0, 3).toUpperCase(Locale.ROOT), ++compteur);
+            sieges[rangee][colonne] = code;
+            passagers.put(code, passager + " (siège " + nomSiege(rangee, colonne) + ")");
+            return Optional.of(code);
+        }
+
+        synchronized Optional<String> reserverPremierLibre(String passager, boolean fenetre) {
+            int[] colonnes = fenetre ? new int[]{0, 3, 1, 2} : new int[]{1, 2, 0, 3};
+            for (int c : colonnes)
+                for (int r = 0; r < sieges.length; r++)
+                    if (sieges[r][c] == null) return reserver(passager, r, c);
+            return Optional.empty();
+        }
+
