@@ -49,3 +49,30 @@ public class Main {
 
         static String nomSiege(int r, int c) { return (r + 1) + "" + "ABCD".charAt(c); }
 
+        void plan() {
+            int libres = 0;
+            System.out.println("Plan du bus " + trajet + " (X = occupé)");
+            for (int r = 0; r < sieges.length; r++) {
+                StringBuilder sb = new StringBuilder(String.format("  %2d ", r + 1));
+                for (int c = 0; c < 4; c++) {
+                    if (c == 2) sb.append("  ");
+                    sb.append(sieges[r][c] == null ? "[ ]" : "[X]");
+                    if (sieges[r][c] == null) libres++;
+                }
+                System.out.println(sb);
+            }
+            System.out.printf("  %d place(s) libre(s) sur %d%n", libres, sieges.length * 4);
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Locale.setDefault(Locale.FRANCE);
+        if (args.length > 0) {
+            System.err.println("Ce programme est une démonstration : lancez-le sans argument.");
+            System.exit(1);
+        }
+        Voyage v = new Voyage("Cotonou-Parakou", 6);
+        System.out.println("Réservation 3B : " + v.reserver("Awa", 2, 1).orElse("refusée"));
+        System.out.println("Réservation 3B à nouveau : " + v.reserver("Kofi", 2, 1).orElse("refusée (déjà prise)"));
+        System.out.println("Premier siège fenêtre : " + v.reserverPremierLibre("Kofi", true).orElse("aucun"));
+
