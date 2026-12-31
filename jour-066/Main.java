@@ -76,3 +76,21 @@ public class Main {
         System.out.println("Réservation 3B à nouveau : " + v.reserver("Kofi", 2, 1).orElse("refusée (déjà prise)"));
         System.out.println("Premier siège fenêtre : " + v.reserverPremierLibre("Kofi", true).orElse("aucun"));
 
+        // 4 guichets vendent en même temps : aucune double vente possible
+        List<Thread> guichets = new ArrayList<>();
+        for (int g = 0; g < 4; g++) {
+            int numero = g;
+            guichets.add(new Thread(() -> {
+                for (int i = 0; i < 5; i++) v.reserverPremierLibre("Client G" + numero + "-" + i, i % 2 == 0);
+            }));
+        }
+        for (Thread t : guichets) t.start();
+        for (Thread t : guichets) t.join();
+
+        String code = v.passagers.keySet().iterator().next();
+        System.out.println("Annulation de " + code + " : " + (v.annuler(code) ? "ok" : "inconnu"));
+        v.plan();
+        System.out.println("Réservations enregistrées : " + v.passagers.size());
+    }
+}
+
