@@ -17,3 +17,19 @@ javac Main.java
 java Main
 ```
 
+## Exemple de sortie
+```
+Réservation 3B : COT-001
+Réservation 3B à nouveau : refusée (déjà prise)
+Premier siège fenêtre : COT-002
+Annulation de COT-002 : ok
+Plan du bus Cotonou-Parakou (X = occupé)
+   1 [ ][X]  [X][X]
+   2 [X][X]  [X][X]
+   3 [X][X]  [X][X]
+   4 [X][X]  [X][X]
+   5 [X][X]  [ ][X]
+   6 [X][X]  [ ][X]
+  3 place(s) libre(s) sur 24
+Réservations enregistrées : 21
+```
