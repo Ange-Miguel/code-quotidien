@@ -40,3 +40,12 @@ public class Main {
             return Optional.empty();
         }
 
+        synchronized boolean annuler(String code) {
+            for (String[] rangee : sieges)
+                for (int c = 0; c < 4; c++)
+                    if (code.equals(rangee[c])) { rangee[c] = null; passagers.remove(code); return true; }
+            return false;
+        }
+
+        static String nomSiege(int r, int c) { return (r + 1) + "" + "ABCD".charAt(c); }
+
