@@ -14,3 +14,12 @@
  */
 import java.util.*;
 
+public class Main {
+    static class Voyage {
+        final String trajet;
+        final String[][] sieges;            // null = libre, sinon code de réservation
+        final Map<String, String> passagers = new HashMap<>();
+        private int compteur = 0;
+
+        Voyage(String trajet, int rangees) { this.trajet = trajet; sieges = new String[rangees][4]; }
+
