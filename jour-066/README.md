@@ -11,3 +11,9 @@ Chaque voyage a un plan de sièges (4 par rangée, couloir au milieu). On peut r
 ## Ce qu'on apprend
 Les tableaux à deux dimensions, les Optional, la génération de codes, la synchronisation des accès concurrents et l'affichage d'un plan.
 
+## Lancer
+```bash
+javac Main.java
+java Main
+```
+
