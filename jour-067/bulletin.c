@@ -26,3 +26,13 @@ static const Matiere MATIERES[NB_MATIERES] = {
     {"Électronique analogique", 6}, {"Programmation C", 5}, {"Mathématiques", 5}, {"Anglais technique", 2}
 };
 
+static double moyenne_matiere(Note n) { return 0.4 * n.devoir + 0.6 * n.examen; }
+
+static const char *appreciation(double m) {
+    if (m >= 16) return "Excellent travail, félicitations.";
+    if (m >= 14) return "Très bon semestre.";
+    if (m >= 12) return "Bon travail, continuez.";
+    if (m >= 10) return "Résultats justes, il faut s'investir davantage.";
+    return "Semestre insuffisant, un rattrapage s'impose.";
+}
+
