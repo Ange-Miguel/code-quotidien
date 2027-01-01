@@ -11,3 +11,9 @@ Un tableau à deux dimensions [étudiants][matières] de structures de notes. Mo
 ## Ce qu'on apprend
 Les tableaux 2D de structures, les constantes partagées, l'impression formatée d'un document et le calcul de rang.
 
+## Lancer
+```bash
+gcc -Wall -Wextra -o bulletin bulletin.c -lm
+./bulletin
+```
+
