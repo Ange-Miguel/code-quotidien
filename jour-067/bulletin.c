@@ -15,3 +15,10 @@
 #include <stdio.h>
 #include <string.h>
 
+#define NB_MATIERES 4
+#define NB_ETUDIANTS 4
+
+typedef struct { const char *nom; int credits; } Matiere;
+typedef struct { double devoir, examen; } Note;
+typedef struct { const char *nom; Note notes[NB_MATIERES]; double moyenne; int credits; } Etudiant;
+
