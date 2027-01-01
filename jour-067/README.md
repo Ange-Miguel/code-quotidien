@@ -17,3 +17,21 @@ gcc -Wall -Wextra -o bulletin bulletin.c -lm
 ./bulletin
 ```
 
+## Exemple de sortie
+```
+==================== BULLETIN — Semestre 3 ====================
+Étudiant : Akpanon Ange         Rang : 2/4
+
+Matière (crédits)         Devoir  Examen  Moyenne Crédits
+Électronique analogique(6)   14.00   15.50    14.90   acquis
+Programmation C        (5)   17.00   16.00    16.40   acquis
+Mathématiques         (5)   12.00   11.00    11.40   acquis
+Anglais technique      (2)   15.00   14.00    14.40   acquis
+
+Moyenne générale : 14.29/20 | Crédits : 18/18
+Appréciation : Très bon semestre.
+
+==================== BULLETIN — Semestre 3 ====================
+Étudiant : Dossou Carine        Rang : 3/4
+
+```

@@ -81,7 +81,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 064 | [x] | C | Arbre binaire de recherche : annuaire de numéros |
 | 065 | [x] | Python | Gestion de bibliothèque : emprunts et retours de livres |
 | 066 | [x] | Java | Système de réservation de places de bus |
-| 067 | [ ] | C | Gestion des notes d'étudiants avec bulletin |
+| 067 | [x] | C | Gestion des notes d'étudiants avec bulletin |
 | 068 | [ ] | Python | Suivi des présences d'une classe |
 | 069 | [ ] | Java | Calcul d'itinéraire le plus court entre villes (Dijkstra) |
 | 070 | [ ] | C | Carte des quartiers de Calavi en graphe et parcours BFS |
