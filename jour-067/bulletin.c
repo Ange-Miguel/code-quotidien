@@ -22,3 +22,7 @@ typedef struct { const char *nom; int credits; } Matiere;
 typedef struct { double devoir, examen; } Note;
 typedef struct { const char *nom; Note notes[NB_MATIERES]; double moyenne; int credits; } Etudiant;
 
+static const Matiere MATIERES[NB_MATIERES] = {
+    {"Électronique analogique", 6}, {"Programmation C", 5}, {"Mathématiques", 5}, {"Anglais technique", 2}
+};
+
