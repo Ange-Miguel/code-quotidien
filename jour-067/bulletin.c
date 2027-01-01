@@ -36,3 +36,16 @@ static const char *appreciation(double m) {
     return "Semestre insuffisant, un rattrapage s'impose.";
 }
 
+static void calculer(Etudiant *e) {
+    double somme = 0;
+    int total_credits = 0;
+    e->credits = 0;
+    for (int m = 0; m < NB_MATIERES; m++) {
+        double mm = moyenne_matiere(e->notes[m]);
+        somme += mm * MATIERES[m].credits;
+        total_credits += MATIERES[m].credits;
+        if (mm >= 10) e->credits += MATIERES[m].credits;
+    }
+    e->moyenne = somme / total_credits;
+}
+
