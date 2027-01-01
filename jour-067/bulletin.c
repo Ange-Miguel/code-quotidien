@@ -49,3 +49,41 @@ static void calculer(Etudiant *e) {
     e->moyenne = somme / total_credits;
 }
 
+static void bulletin(const Etudiant *e, int rang) {
+    int total = 0;
+    for (int m = 0; m < NB_MATIERES; m++) total += MATIERES[m].credits;
+    printf("==================== BULLETIN — Semestre 3 ====================\n");
+    printf("Étudiant : %-20s Rang : %d/%d\n\n", e->nom, rang, NB_ETUDIANTS);
+    printf("%-26s %7s %7s %8s %8s\n", "Matière (crédits)", "Devoir", "Examen", "Moyenne", "Crédits");
+    for (int m = 0; m < NB_MATIERES; m++) {
+        double mm = moyenne_matiere(e->notes[m]);
+        printf("%-23s(%d) %7.2f %7.2f %8.2f %8s\n", MATIERES[m].nom, MATIERES[m].credits,
+               e->notes[m].devoir, e->notes[m].examen, mm, mm >= 10 ? "acquis" : "—");
+    }
+    printf("\nMoyenne générale : %.2f/20 | Crédits : %d/%d\n", e->moyenne, e->credits, total);
+    printf("Appréciation : %s\n\n", appreciation(e->moyenne));
+}
+
+int main(int argc, char *argv[]) {
+    Etudiant classe[NB_ETUDIANTS] = {
+        {"Akpanon Ange", {{14, 15.5}, {17, 16}, {12, 11}, {15, 14}}, 0, 0},
+        {"Dossou Carine", {{12, 13}, {13, 12}, {16, 15.5}, {14, 16}}, 0, 0},
+        {"Houngbo Serge", {{9, 8.5}, {11, 12}, {7, 9}, {13, 12}}, 0, 0},
+        {"Adjovi Mireille", {{16, 17}, {15, 14}, {14, 15}, {17, 18}}, 0, 0},
+    };
+    for (int i = 0; i < NB_ETUDIANTS; i++) calculer(&classe[i]);
+    int affiches = 0;
+    for (int i = 0; i < NB_ETUDIANTS; i++) {
+        if (argc > 1 && strstr(classe[i].nom, argv[1]) == NULL) continue;
+        int rang = 1;
+        for (int j = 0; j < NB_ETUDIANTS; j++) if (classe[j].moyenne > classe[i].moyenne) rang++;
+        bulletin(&classe[i], rang);
+        affiches++;
+    }
+    if (!affiches) {
+        fprintf(stderr, "Aucun étudiant ne correspond à « %s ».\n", argv[1]);
+        return 1;
+    }
+    return 0;
+}
+
