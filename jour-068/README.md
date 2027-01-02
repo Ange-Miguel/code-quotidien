@@ -11,3 +11,8 @@ Les présences sont stockées dans une matrice étudiants × séances (P = prés
 ## Ce qu'on apprend
 Les dictionnaires de listes, les compréhensions, Counter, le regroupement par jour de la semaine et la production d'alertes.
 
+## Lancer
+```bash
+python3 presences.py
+```
+
