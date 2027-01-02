@@ -31,3 +31,25 @@ def generer(etudiants: list[str], seances: list[date], rng: random.Random) -> di
         registre[nom] = ligne
     return registre
 
+
+def rapport(registre: dict[str, list[str]], seances: list[date]) -> None:
+    n = len(seances)
+    print(f"{'Étudiant':18} {'Prés.':>6} {'Abs.':>5} {'Just.':>5} {'Ret.':>5}  Taux")
+    for nom, ligne in sorted(registre.items()):
+        c = Counter(ligne)
+        taux_abs = c["A"] / n
+        alerte = "  ⚠ dépasse 20 % d'absences" if taux_abs > SEUIL_ALERTE else ""
+        print(f"{nom:18} {c['P'] + c['R']:6d} {c['A']:5d} {c['J']:5d} {c['R']:5d}  {1 - taux_abs:5.0%}{alerte}")
+    absences_par_jour = Counter()
+    seances_par_jour = Counter(s.weekday() for s in seances)
+    for ligne in registre.values():
+        for s, etat in zip(seances, ligne):
+            if etat == "A":
+                absences_par_jour[s.weekday()] += 1
+    print("\nAbsences moyennes par séance selon le jour :")
+    for j in sorted(seances_par_jour):
+        moyenne = absences_par_jour[j] / seances_par_jour[j]
+        print(f"   {JOURS[j]:9} {moyenne:4.1f} {'▇' * round(moyenne * 4)}")
+    pire = max(seances_par_jour, key=lambda j: absences_par_jour[j] / seances_par_jour[j])
+    print(f"Jour le plus touché : {JOURS[pire]}")
+
