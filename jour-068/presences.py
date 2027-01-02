@@ -18,3 +18,16 @@ from datetime import date, timedelta
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 SEUIL_ALERTE = 0.20
 
+
+def generer(etudiants: list[str], seances: list[date], rng: random.Random) -> dict[str, list[str]]:
+    profils = {nom: rng.uniform(0.02, 0.3) for nom in etudiants}
+    registre = {}
+    for nom in etudiants:
+        ligne = []
+        for s in seances:
+            p = profils[nom] * (1.8 if s.weekday() == 4 else 1)   # le vendredi est plus touché
+            r = rng.random()
+            ligne.append("A" if r < p else "J" if r < p + 0.03 else "R" if r < p + 0.1 else "P")
+        registre[nom] = ligne
+    return registre
+
