@@ -53,3 +53,21 @@ def rapport(registre: dict[str, list[str]], seances: list[date]) -> None:
     pire = max(seances_par_jour, key=lambda j: absences_par_jour[j] / seances_par_jour[j])
     print(f"Jour le plus touché : {JOURS[pire]}")
 
+
+def main() -> int:
+    if len(sys.argv) > 1:
+        print("Ce programme est une démonstration : lancez-le sans argument.", file=sys.stderr)
+        return 1
+    rng = random.Random(68)
+    etudiants = ["Adjovi Mireille", "Agossa Inès", "Akpanon Ange", "Dossou Carine", "Houngbo Serge",
+                 "Kpade Yves", "Zinsou Paul"]
+    debut = date(2026, 9, 7)
+    seances = [debut + timedelta(days=d) for d in range(56) if (debut + timedelta(days=d)).weekday() in (0, 2, 4)]
+    print(f"{len(seances)} séances (lundi, mercredi, vendredi) du {seances[0]} au {seances[-1]}\n")
+    rapport(generer(etudiants, seances, rng), seances)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
