@@ -15,3 +15,6 @@ import sys
 from collections import Counter
 from datetime import date, timedelta
 
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+SEUIL_ALERTE = 0.20
+
