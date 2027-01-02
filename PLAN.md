@@ -82,7 +82,7 @@ Statut : `[x]` fait, `[ ]` à venir.
 | 065 | [x] | Python | Gestion de bibliothèque : emprunts et retours de livres |
 | 066 | [x] | Java | Système de réservation de places de bus |
 | 067 | [x] | C | Gestion des notes d'étudiants avec bulletin |
-| 068 | [ ] | Python | Suivi des présences d'une classe |
+| 068 | [x] | Python | Suivi des présences d'une classe |
 | 069 | [ ] | Java | Calcul d'itinéraire le plus court entre villes (Dijkstra) |
 | 070 | [ ] | C | Carte des quartiers de Calavi en graphe et parcours BFS |
 | 071 | [ ] | Python | Détection de cycle dans des dépendances de tâches |
